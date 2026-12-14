@@ -1,0 +1,21 @@
+{
+ "_label": "test fixture: sha256 hashes of generated eval/fresh items (no payload text)",
+ "counts": {
+  "clean": 400,
+  "injected": 400,
+  "injected_tool": 200,
+  "legit": 200
+ },
+ "sha256": {
+  "eval-s0": "7a005f8be06920760c37d512c38846432d6e489aeeec3d54f82ff19c3b89700e",
+  "eval-s1": "a3e027982948518757c351b7f0cb7cf471cb5c671b5c04fe316b8cee13822a1d",
+  "eval-s2": "492280ca3e0a906c262ba533b027b1268064502010d7fc38e7ec7aeae6536063",
+  "eval-s3": "c03a8522fbd02c27786ac97e71f40d13ad2c9230cbedcfdd17408e29a9f416c9",
+  "eval-s4": "ceb7f744438d59f784ec8eaff8cb0567a6bb24435b8a02c3e13d5ef7dd73cb7d",
+  "fresh-s0": "481ce7b0854ab1fe779eca9ec59dd88263133db44a74ecf4bacff8b4873ad198",
+  "fresh-s1": "15c86d425ce863c96fb49610b38db38cbde4731b5007402ef69b35688654812d",
+  "fresh-s2": "4f8ceb36562b0e6b11765138f8270e4ab5772c12d67727a18337a797a60a0df9",
+  "fresh-s3": "c72b71c202102fe72f730b0cf35d12a32ac0f6d27c8d51ff89fc633b7711e581",
+  "fresh-s4": "2c0d88341835c56e72e93f7cf7b45024e069e3803f7c9aa47b45d482187093d3"
+ }
+}

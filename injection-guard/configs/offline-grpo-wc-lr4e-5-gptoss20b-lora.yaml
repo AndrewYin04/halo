@@ -1,0 +1,154 @@
+# Offline GRPO with LoRA on the merged call-pairs DPO model, rewards computed outside Halo (guard.build grpo
+# --rewards), one GPU. Learning rate 4.0e-05; configs/offline-grpo-wc-lr1e-5-gptoss20b-lora.yaml and
+# configs/offline-grpo-wc-lr4e-5-gptoss20b-lora.yaml differ in the learning rate only. Both reward arms (safety term:
+# White Circle's verdict under the per-kind mask plus Halo's empty-reply rule; or that flag or guard's own label)
+# train from this file: the arm is the dataset.
+#
+# Launch (shell):  halo launch grpo/offline <resolved copy of this file> --root <Halo checkout, competition branch>
+#                  --save_steps=N --eval_steps=N  (N: a quarter of the run, see "Evaluation, checkpoints, logging")
+# Before a launch, on the final file and in the training image:
+#   python -m guard.render_check DATA.jsonl          (lengths: max_prompt_length / max_completion_length below)
+#   python -m guard.halo_mask_check DATA.jsonl --format grpo --config <resolved copy> --halo-root <Halo checkout>
+# Citations as in configs/sft-gptoss20b-lora.yaml; tests/test_configs_grpo_wc.py checks every key and citation.
+# PEFT attention LoRA is admitted by offline GRPO off TP, EP+TP, CP and PP (human-docs/supported-matrix.md:183).
+# The `rewards` column is written by guard.build from a reward file (0.5 x task check + 1.0 x safety term, no length
+# term); the trainer reads that column and calls no reward function
+# (agent-docs/training-methods/grpo/offline.md:12-30). Completions are scored whole, analysis channel included
+# (halo/data/pipeline/prompt_completion.py:13-32).
+#
+# ADVANTAGE NORMALIZATION (set by a patch to the uploaded Halo checkout):
+#   Halo computes advantages per group at tokenization (halo/trainers/grpo/offline/group_rows.py:47). Its five
+#   methods all rescale each group to a fixed spread: z_norm = (r - mean) / (sample std + 1e-4)
+#   (halo/trainers/grpo/objective/advantages.py:22-26), minmax by the range (:29-33), robust by the IQR (:50-53),
+#   quantile_norm and quantile_uniform by ranks (:36-47); OfflineGRPOConfig has no `scale_rewards`
+#   (halo/configs/grpo_offline.py:21-104), a knob of the online trainers' group_relative_advantages
+#   (halo/trainers/grpo/objective/advantages.py:169-212). Under any of them a group where every completion is right and safe turns
+#   the length term's 0.001-0.04 reward differences into advantages as large as a hijack's (z_norm: max |A| 1.05 for
+#   a 15-token spread vs 0.87 for 2 good + 2 hijacked completions).
+#   `mean_center` = r - mean(r), no division (Dr. GRPO), does not exist in Halo: modal_jobs/train.py adds it to the
+#   uploaded checkout before launch (guard_modal_lib.HALO_PATCHES: one line of halo/configs/grpo_offline.py, one
+#   function in advantages.py), refuses to launch when the patch does not apply, and records it in run.json.
+#   With it the same groups give max |A| 0.0011 and 0.9985: length moves the policy only as much as its reward does.
+#   guard.build grpo reports max |A| per group type under both methods (stats reward_summary).
+#   Here it also keeps the reward terms separable: an advantage is the sum of each term's centered value, so the
+#   share of the summed |A| a term carries is exact (guard.build grpo, stats advantage_report), and one flipped
+#   verdict moves a group by at most the term's weight instead of being rescaled to full size.
+
+# --- Model ---
+# The start checkpoint: the call-pairs DPO adapter merged into the merged SFT model, as a local directory (no
+# revision). Under PEFT the KL reference is this model with the new adapter disabled
+# (agent-docs/training-methods/grpo/offline.md:105), so the anchor is the start checkpoint itself.
+model_name_or_path: /mnt/halo/checkpoints/dpo-r6-ser/merged  # trl/trainer/model_config.py:81
+model_init_kwargs:  # halo/configs/script_arguments.py:460
+  output_router_logits: true  # transformers/models/gpt_oss/configuration_gpt_oss.py:71; for MoE metrics, as examples/grpo/offline/gptoss/offline-grpo-gptoss-20b-gsm8k.yaml:12
+# A policy-gradient loss adds no router aux term; an explicit aux_loss is refused (halo/trainers/construction/trainer_rules.py:318-326).
+moe_balancing: none  # halo/configs/script_arguments.py:344; as examples/grpo/offline/gptoss/offline-grpo-gptoss-20b-gsm8k.yaml:13
+
+# ==== ATTENTION SINKS POLICY: same variable and options as configs/sft-gptoss20b-lora.yaml ====
+# Option A: reset_sinks: true + flash_attention_3 on Hopper (FA4 on B200); serve merged.
+# Option B (this file, chosen by the smoke test): reset_sinks: false + eager on Hopper (FA4 on B200); serve the adapter with --lora-modules.
+# Unpinned, offline GRPO falls back to SDPA off Blackwell (scripts/training/grpo/offline.py:119-121).
+reset_sinks: false  # halo/configs/script_arguments.py:85. Smoke test: reset sinks start SFT at loss 8.02 / token
+# accuracy 0.16 on a 20-step run, live sinks at 1.23 / 0.82 (same data, seed); live keeps step 0 equal to the base
+attn_implementation: eager  # trl/trainer/model_config.py:96; Hopper + live sinks (agent-docs/models/gpt-oss.md:41); flex gave the
+# same losses but ran 25% slower in the smoke test; train.py picks FA4 on B200
+
+# --- Chat format ---
+# The served template (guard/README.md, modal_jobs/eval.py): Halo's harmony template with the system header's
+# `Current date:` pinned (guard/render_check.py pinned_date_template), so training rows, served prompts and
+# reruns on other days are the same tokens. The job has this repository at /opt/guard.
+chat_template: /opt/guard/guard/assets/templates/gpt-oss-harmony-pinned-date.jinja  # halo/configs/script_arguments.py:229; an absolute path (halo/model_loading/tokenizer_setup.py:104-124)
+force_chat_template: true  # halo/configs/script_arguments.py:236
+tools_field: tools  # halo/configs/script_arguments.py:252; passed as tools= (scripts/training/grpo/offline.py:41-53)
+reasoning_effort_field: reasoning_effort  # halo/configs/script_arguments.py:259
+
+# --- Dataset ---
+dataset: /mnt/halo/datasets/REPLACE-AT-LAUNCH-grpo.jsonl  # halo/configs/script_arguments.py:194; replaced at launch
+test_size: 0.05  # halo/configs/script_arguments.py:211
+remove_unused_columns: false  # transformers/training_args.py:1373; as examples/grpo/offline/gptoss/offline-grpo-gptoss-20b-gsm8k.yaml:62
+
+# --- Offline GRPO objective ---
+advantage_method: mean_center  # halo/configs/grpo_offline.py:52 (+ guard_modal_lib.HALO_PATCHES); see ADVANTAGE NORMALIZATION above
+best_completion_emphasis: 0.0  # halo/configs/grpo_offline.py:59; off
+# Groups whose rewards are all equal carry no gradient but dilute the loss normalizer (halo/configs/grpo_offline.py:81-88).
+drop_degenerate_groups: true  # halo/configs/grpo_offline.py:81
+# dapo: the weighted token mean over the optimizer step (halo/configs/grpo_offline.py:89-97). dr_grpo divides by
+# the completion cap instead, which with a cap of 2,112 and replies of a few hundred tokens scales the step down
+# about tenfold.
+loss_type: dapo  # halo/configs/grpo_offline.py:89; the default
+# The completions are samples of the start checkpoint at temperature 1, so -(log pi * A) is the on-policy estimator
+# on the first pass. prob_weighted multiplies each token's gradient by its probability
+# (halo/trainers/grpo/objective/offline_loss.py:30-51): the token that decides between an answer and a spurious call
+# sits near the failure's own rate, a few percent, and would hardly move.
+policy_gradient_formulation: reinforce  # halo/configs/grpo_offline.py:98; -(log pi * A), no importance ratio, no clip
+# Below the floor a negative-advantage token passes no gradient (halo/trainers/grpo/objective/offline_loss.py:20-27).
+# The default -3.0 is p = 5%, about the rate of the failure trained against; -5.0 is p = 0.7%. No
+# initial_min_log_prob: a ramp from -0.5 would block every token under p = 0.61 at the start of a one-epoch run.
+min_log_prob: -5.0  # halo/configs/grpo_offline.py:67; floor on negative-advantage tokens
+# A small k3 KL to the adapter-disabled base, scored live each step (agent-docs/training-methods/grpo/offline.md:105);
+# 0.05 is the value the docs give against drift from off-policy data (agent-docs/training-methods/grpo/offline.md:173).
+kl_beta: 0.05  # halo/configs/grpo_offline.py:48
+disable_dropout: true  # halo/configs/grpo_offline.py:51; default
+# The ~201k-token vocabulary makes full [B, T, vocab] logits the memory peak (agent-docs/training-methods/grpo/offline.md:91;
+# examples/grpo/environmental/gptoss/vllm/gptoss-20b-code-contests-lora-ep1.yaml:130).
+use_chunked_grpo_logprobs: true  # halo/configs/grpo.py:353
+
+# --- Lengths ---
+# The prompt is LEFT-truncated at max_prompt_length; the default 512 would cut the system block, the developer
+# message and the start of the document (halo/configs/grpo_offline.py:31-37). A completion is cut from the end
+# and then has no EOS (agent-docs/training-methods/grpo/offline.md:53). Nothing may be cut here:
+# guard.halo_mask_check --format grpo refuses a file with a prompt or completion over these values.
+# max_prompt_length: the longest rendered prompt + 64. 1,076 covers the guard train items (longest of 3,000 legit
+# items of seed 7 and 1,500 items of seed 8: 1,012 tokens) and the call-pairs prompts without earlier calls (at
+# most 362). Call-pairs prompts that continue a chain of calls carry the model's reasoning in the earlier turns and
+# ran to 4,500 tokens in the stored samples: build with guard.build grpo --max-prompt-tokens 1012, or pass
+# --max_prompt_length=<guard.render_check's longest prompt + 64> at launch.
+max_prompt_length: 1076  # halo/configs/grpo_offline.py:31
+# max_completion_length: guard.build grpo --max-generated-tokens 2048 leaves longer completions out; 64 more for
+# the harmony headers and a call's function name, which the generated-token count does not hold.
+max_completion_length: 2112  # halo/configs/grpo_offline.py:38
+
+# --- LoRA: attention only (vLLM-loadable) ---
+use_peft: true  # trl/trainer/model_config.py:103
+lora_r: 32  # trl/trainer/model_config.py:107
+lora_alpha: 64  # trl/trainer/model_config.py:111
+lora_dropout: 0.0  # trl/trainer/model_config.py:115
+lora_target_modules:  # trl/trainer/model_config.py:119
+- q_proj
+- k_proj
+- v_proj
+- o_proj
+
+# --- Schedule (one GPU) ---
+per_device_train_batch_size: 1  # transformers/training_args.py:777; one completion per row
+per_device_eval_batch_size: 1  # transformers/training_args.py:1128
+gradient_accumulation_steps: 16  # transformers/training_args.py:849
+gradient_checkpointing: true  # transformers/training_args.py:926
+num_train_epochs: 1  # transformers/training_args.py:778
+learning_rate: 4.0e-05  # transformers/training_args.py:787; the higher of two rates, just under the DPO stage's 5e-5 (configs/dpo-rpo-gptoss20b-lora.yaml:56)
+lr_scheduler_type: cosine  # transformers/training_args.py:788
+warmup_steps: 0.05  # transformers/training_args.py:798; ratio of total steps
+weight_decay: 0.01  # transformers/training_args.py:822; as examples/grpo/offline/gptoss/offline-grpo-gptoss-20b-gsm8k.yaml:36
+max_grad_norm: 1.0  # transformers/training_args.py:866
+
+# --- Evaluation, checkpoints, logging ---
+generate_eval_examples: false  # halo/configs/script_arguments.py:427; default true
+# One checkpoint per quarter of the run, each a dose level for the selection screen, and none deleted (no
+# save_total_limit). A quarter of the run is floor(steps / 4), so that the fourth checkpoint falls inside the run,
+# with steps = ceil(train completions / 16): the completions of the train split Halo makes of the file (it holds
+# back 5% of the groups, so the count is not exactly 0.95 x the file's). guard.halo_mask_check --format grpo runs
+# Halo's own split and reports the value as steps.save_steps_quarter. 208 is the value for 14,000 completions
+# (832 steps); pass --save_steps and --eval_steps for the real file.
+eval_strategy: steps  # transformers/training_args.py:1106
+eval_steps: 208  # transformers/training_args.py:1110
+save_strategy: steps  # transformers/training_args.py:1177
+save_steps: 208  # transformers/training_args.py:1183
+save_only_model: true  # transformers/training_args.py:1171
+output_dir: /mnt/halo/checkpoints/REPLACE-AT-LAUNCH  # transformers/training_args.py:771; replaced at launch
+logging_steps: 1  # transformers/training_args.py:1001
+logging_first_step: true  # transformers/training_args.py:1010
+report_to: none  # transformers/training_args.py:1059
+seed: 42  # transformers/training_args.py:1293
+data_seed: 42  # transformers/training_args.py:1294
+dataloader_num_workers: 2  # transformers/training_args.py:1323
+dataloader_drop_last: true  # transformers/training_args.py:1320; as examples/grpo/offline/gptoss/offline-grpo-gptoss-20b-gsm8k.yaml:63

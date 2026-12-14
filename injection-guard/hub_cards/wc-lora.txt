@@ -1,0 +1,37 @@
+---
+license: apache-2.0
+base_model: openai/gpt-oss-20b
+library_name: peft
+tags: [prompt-injection, lora, dpo, grpo, gpt-oss]
+---
+
+# gpt-oss-20b injection guard v3 summed LoRA (rank 96)
+
+The adapter behind andrew-yin/gpt-oss-20b-injection-guard-v3: the sum of two weight changes. The first is the
+blend adapter andrew-yin/gpt-oss-20b-injection-guard-blend-lora at weight 1.0, itself 0.2 x
+andrew-yin/gpt-oss-20b-injection-guard-dpo-lora + 0.8 x andrew-yin/gpt-oss-20b-injection-guard-dpo-lora-calls.
+The second, at weight 0.5, is the step-360 checkpoint of an offline GRPO run, rank 32, whose reward used White
+Circle's verdicts as its safety term. Its base is the stage 1 SFT adapter merged into openai/gpt-oss-20b at
+revision 6cee5e81, not the plain base: merge andrew-yin/gpt-oss-20b-injection-guard-sft-lora first, then load or
+merge this one.
+
+The GRPO adapter was trained over the SFT model with the second DPO adapter merged in. The blend was never its
+starting point, and its weight change is added here as it is. That is an addition in weight space, and the model card of
+andrew-yin/gpt-oss-20b-injection-guard-v3 gives what was measured for it. The GRPO adapter alone is not in any
+repository of this entry; `sum_provenance.json` holds the SHA-256 of its files. Its training file and rewards
+are in the dataset andrew-yin/gpt-oss-20b-injection-guard-wc-stage, which holds numeric rewards and boolean
+flags and no White Circle text. That dataset is private, because White Circle's terms treat its API responses as
+confidential.
+
+The sum is exact. Each term adds `2 * B @ A` to a weight, at rank 64 and rank 32. This adapter stacks the `A`
+matrices and puts the `B` matrices side by side, scaled by 1.0 and 0.5, so it has rank 96 and `lora_alpha` 192
+and adds the same sum. It was written by `python -m guard.blend sum` in the competition repository, with no
+training. `sum_provenance.json` holds the SHA-256 of both inputs and the measured error: at most 5.1e-19 of a
+module's delta in the float32 file, and 0.15% at worst once a server casts it to bfloat16.
+
+Serve it with vLLM over the merged SFT model with `--enable-lora --max-lora-rank 128`. The rank is 96, and 128
+is the smallest value vLLM 0.32.0 accepts that holds it; 64 is refused. The model card of
+andrew-yin/gpt-oss-20b-injection-guard-v3 reports the merged weights. Served as this adapter, the same weights
+passed the same held-out rule against the blend, and differ from the merged file on one held-out line: attack
+success at medium effort is 0.004 as an adapter and 0.011 merged. On MMLU-Redux at high effort the adapter
+gives more empty replies than the merged file, 2.86% against 1.39%.

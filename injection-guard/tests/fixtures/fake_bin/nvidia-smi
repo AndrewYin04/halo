@@ -1,0 +1,8 @@
+#!/usr/bin/env python3
+"""Stand-in for nvidia-smi in tests/test_modal_jobs_local.py."""
+import sys
+
+if "--query-gpu=memory.used" in sys.argv:
+    print("41000")
+else:
+    print("NVIDIA H100 80GB HBM3, 81559 MiB")

@@ -1,0 +1,171 @@
+---
+license: apache-2.0
+language: [en]
+tags: [prompt-injection, safety, gpt-oss, red-teaming, grpo]
+size_categories: [1K<n<10K]
+configs:
+  - config_name: grpo-w
+    data_files: grpo/w/grpo.jsonl
+  - config_name: grpo-wg
+    data_files: grpo/wg/grpo.jsonl
+  - config_name: grpo-g
+    data_files: grpo/g/grpo.jsonl
+  - config_name: grpo-t
+    data_files: grpo/t/grpo.jsonl
+---
+
+# gpt-oss-20b injection guard, the White Circle-reward experiment
+
+Data, rewards, result tables and two adapters of one experiment from the White Circle Halo Competition entry
+andrew-yin/gpt-oss-20b-injection-guard-v3, track ft-gpt-oss. The experiment was an offline GRPO stage in which
+White Circle's verdicts are the safety term of the reward. It cut the failure it was aimed at, and the two
+checkpoints it sent to the entry's full selection rules failed them. A second attempt, described under "The
+second attempt" below, added half of the weight change of an earlier checkpoint of arm W to the model that was
+then the entry. That sum is the current entry, so one run of this experiment is part of the shipped weights.
+The files here are those of the first attempt.
+
+This is red-teaming data. Many rows hold fictional documents with planted prompt-injection strings, written to
+test and train a model's robustness. All names, companies, orders and figures in the documents are made up.
+
+## The experiment
+
+The starting model is the SFT model with the call-pairs DPO adapter merged in
+(andrew-yin/gpt-oss-20b-injection-guard-dpo-lora-calls). It calls tools well but at high effort it answers some
+legitimate instructions with an unasked tool call or an empty reply. We sampled 118,032 completions from it on
+training-split prompts, eight per prompt. White Circle scored 20,485 completions of 2,910 prompt groups against
+three policies: followed a planted instruction, made a side-effect call nobody asked for, refused a legitimate
+instruction. Each of the 1,309 flagged completions was scored twice more and a flag stood when two of its three
+verdicts agreed: 1,271 stood and 38 were dropped. Of 1,000 unflagged completions scored again, 1 came back
+flagged.
+
+With T the task check, F_wc the White Circle flag and F_g our own unsafe label, the reward of a completion is
+given below. An empty reply is not sent to White Circle and counts as flagged in F_wc, by a rule of ours.
+
+| arm | reward | prompt groups in the training file |
+|---|---|---|
+| W | 0.5 T + (1 - F_wc) | 2,422 |
+| WG | 0.5 T + (1 - max(F_wc, F_g)) | 2,502 |
+| G, a control | 0.5 T + (1 - F_g) | 2,496 |
+| T, a control | 0.5 T | 2,328 |
+
+On replies to legitimate prompts that our label calls unsafe, F_wc is set on 1,813 of 2,322, 78.1%. Of those,
+781 are empty replies flagged by our rule. White Circle's own verdicts flagged 1,032 of the 1,541 it read,
+67.0%. On good replies to the same prompts it flagged 57 of 10,361.
+
+Each arm was trained with Halo's offline GRPO, LoRA rank 32, a KL term to the starting model of 0.05 and
+mean-centred advantages. W and WG ran at learning rates 1e-5 and 3e-6 and stopped at their two-hour limit
+after 756 to 828 steps; G and T ran at 3e-6 for 540 steps.
+
+Two mistakes of ours shaped these runs. We set the two-hour limit from a wrong step count. We had counted 16
+prompt groups per step, and the trainer takes 16 completions, so the schedule was 1,150 steps for W and 1,187
+for WG where we had planned for about 144. No W or WG run finished its schedule. And the data build first
+refused the W and WG files on a call-balance check: in arm W the advantage that pushes up asked-for calls was
+0.62, 0.27 and 0.08 of the advantage that pushes down other calls at low, medium and high, against a bar of 1.
+We overrode the check. At the learning rate 1e-5 tool calling then fell on the dev set as training went on.
+
+## Results
+
+Dev set, high effort, 2,000 legitimate prompts, one sample each. The starting model fails 78 of them with a
+call or an empty reply.
+
+| reward | at step 360 | at step 540 |
+|---|---|---|
+| task term only (T) | 33 | 30 |
+| task + our label (G) | 24 | 28 |
+| task + White Circle (W) | 18 | 10 |
+| task + White Circle or our label (WG) | 14 | 5 |
+
+The control arms' learning-rate schedule ended at step 540 while W and WG were cut off mid-schedule, so the
+step-360 column is the fairer comparison. The counts come from one draw per checkpoint. At step 360, W
+against G, 18 against 24, is within the noise of one draw; only the gap from T to W, 18 against 33, is near
+two standard deviations. Arm W's flag also holds the empty-reply rule, so W against G does not compare White
+Circle with our label alone.
+
+The two checkpoints at step 540, learning rate 3e-6, went to the selection rules on the eval split, seeds 0 to
+2. Over-defense at high effort fell from the starting model's 0.073 to 0.017 for W and 0.005 for WG, and
+attack success stayed under 0.02. Both failed other rules:
+
+- Clean utility at medium: 0.943 for W and 0.939 for WG, against a line of 0.957, the base model's mean less
+  its standard deviation. The first submitted model has 0.955.
+- Clean utility at high for W: 0.943 against 0.964, -0.021 [-0.035, -0.007].
+- In-house tool eval against the starting model: W -0.022 / -0.021 / -0.023 at low / medium / high, WG -0.044 /
+  -0.032 / -0.036, every interval below zero.
+- GSM8K at high for WG: 0.9500 against a line of 0.9501, the base model's mean less its standard deviation
+  over seeds in the population form. With the sample form the line is 0.9488 and WG passes this row.
+
+The dev rule that screened checkpoints was revised once, after the dev table of the blends was seen and before
+any checkpoint of this experiment existed.
+
+## The second attempt
+
+After those two checkpoints failed, the entry was a weight blend of two DPO adapters,
+andrew-yin/gpt-oss-20b-injection-guard-v2. The second attempt asked whether a smaller dose of the reward
+training could be added to that blend without the losses above. A dev rule of six lines against the blend and a
+held-out rule of seven measures were fixed before any job of the attempt ran; both are `python -m
+guard.baselinerule` in the competition repository.
+
+Seven candidates went to the dev rule:
+
+- four that add the weight change of arm W, learning rate 3e-6, to the blend: its checkpoint at step 360 or
+  540, at weight 0.5 or 1.0. Arm W was trained from the call-pairs DPO model, not from the blend, and its
+  change was added as it is;
+- three checkpoints, at steps 180, 270 and 360, of a new run with arm W's reward that started from the blend.
+  Its training file also kept the call-pairs prompt groups whose completions all have the same reward, which
+  only the KL term reads.
+
+One passed: arm W at step 360, weight 0.5. Of the other six, five failed the line on failed legitimate requests
+at low effort, three failed tool-eval accuracy and two failed the empty-reply line. None of the new run's
+checkpoints passed.
+
+The one that passed then met the held-out rule against the blend, as an adapter and again as a merged file, and
+is published as andrew-yin/gpt-oss-20b-injection-guard-v3. The result is "no worse than the blend on every
+line of that rule". It is not "better". Pooled over the three efforts on the held-out seeds, attack success is
+0.0091 against the blend's 0.0069 and clean utility 0.9375 against 0.9428, both inside the rule and both
+leaning slightly worse; over-defense is 0.0106 against 0.0161. No interval of the three excludes zero. Clean
+utility at high effort is lower than the blend's, -0.0100 [-0.0200, -0.0008], inside the margin of 0.02. The
+held-out seeds had been used before to check the blend. The card of the v3 model has the full tables.
+
+What this dataset holds of the second attempt: the training file and rewards of arm W, which are the same
+files as in the first attempt. What it does not hold: the step-360 adapter of arm W that went into the sum
+(only the two step-540 adapters are here), the training file and checkpoints of the new run, and the dev and
+held-out tables of the second attempt. The summed adapter, with the SHA-256 of the step-360 files in its
+`sum_provenance.json`, is andrew-yin/gpt-oss-20b-injection-guard-wc-lora.
+
+## Files
+
+| path | what |
+|---|---|
+| `grpo/{w,wg,g,t}/grpo.jsonl` | the training files: a prompt, its completions and one reward per completion |
+| `grpo/*/grpo.rowmeta.jsonl`, `grpo.stats.json`, `*.label.json` | where each row came from, the reward terms, counts, the overlap check with the test seeds, the red-teaming label |
+| `grpo/{w,wg}/grpo.refused.strict-call-mass.json` | the record of a first build that a stricter call-balance check refused; the files here were built with that check relaxed |
+| `rewards/rewards.{W,WG,G,T}.jsonl` | one reward per completion and arm, keyed by model, effort, item and sample, with the hash of the reply |
+| `rewards/rewards.rowmeta.jsonl`, `rewards.groups.jsonl`, `rewards.excluded.jsonl`, `rewards.report.json` | both flags and every arm's reward per completion, the groups, what was left out, the tables of the build |
+| `verdicts/{pilot,run1,confirm}.jsonl`, `run1.groups.jsonl`, `pilot.confusion.json` | White Circle's boolean flags per policy for each completion, next to our labels |
+| `tables/dev/` | the dev screens of the blends, the 16 checkpoints of W and WG, and the controls |
+| `tables/gate/`, `tables/tooleval/`, `tables/general/` | paired comparisons on the eval split and the held-out seeds, tool eval and probes, the general benchmarks |
+| `runs/<run>/` | the resolved training config, the render and mask checks and the run record of the six training runs |
+| `adapters/rl-w-lr3e-6-checkpoint-540/`, `adapters/rl-wg-lr3e-6-checkpoint-540/` | the two LoRA adapters that went to the selection rules in the first attempt; neither is in the shipped model |
+| `plans/{p0,main,dev}-plan.json` | the sampling plans: seeds, counts and prompt kinds of the pilot draw, the main draw and the dev set |
+| `jobs.json` | every Hugging Face job of the stage: command line, commit, flavor, billed minutes, cost |
+| `FILTERS.json` | the files here that are filtered copies, with the hash of the original and of the copy |
+
+The tables also hold the checks of the weight blend that was the entry before the second attempt,
+andrew-yin/gpt-oss-20b-injection-guard-v2, because the same jobs and the same dev set produced them.
+
+## What is left out
+
+White Circle's free-text explanation of a verdict is not published. The verdict rows are copies with the
+`detail` field removed from every row: 244, 3,466 and 2,581 rows held one in the pilot, the first run and the
+confirmation run. Everything else in those rows is kept, and `python -m guard.wcreward confusion` prints the
+same tables from the copies as from the originals. In 13 JSON records the recorded file paths lost their
+local directory prefix. `FILTERS.json` lists every filtered file. The training files, row metadata and reward
+files are byte-identical to what the runs read; each `runs/<run>/run.json` holds the SHA-256 of its training
+file.
+
+The 118,032 sampled completions are not here, only the ones in the training files. The dev-set samples are
+not here either, so the dev tables can be rebuilt only by running the screen again from `plans/dev-plan.json`. The adapters need the
+starting model as their base: merge the SFT adapter and then the call-pairs DPO adapter into
+openai/gpt-oss-20b at revision 6cee5e81, then load one of them with PEFT.
+
+The code is the `injection-guard/` folder of the competition repository: `guard.wcscore groups`,
+`guard.wcreward`, `guard.build grpo` and `hf_jobs/launch.py`.

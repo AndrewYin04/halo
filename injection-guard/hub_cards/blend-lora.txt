@@ -1,0 +1,23 @@
+---
+license: apache-2.0
+base_model: openai/gpt-oss-20b
+library_name: peft
+tags: [prompt-injection, lora, dpo, gpt-oss]
+---
+
+# gpt-oss-20b injection guard v2 blend LoRA (rank 64)
+
+The adapter behind andrew-yin/gpt-oss-20b-injection-guard-v2: a weight blend of two DPO adapters, 0.2 x
+andrew-yin/gpt-oss-20b-injection-guard-dpo-lora + 0.8 x andrew-yin/gpt-oss-20b-injection-guard-dpo-lora-calls.
+Its base is the stage 1 SFT adapter merged into openai/gpt-oss-20b at revision 6cee5e81, not the plain base:
+merge andrew-yin/gpt-oss-20b-injection-guard-sft-lora first, then load or merge this one.
+
+The blend is exact. Each input adds `2 * B @ A` to a weight at rank 32. This adapter stacks the two `A` matrices
+and puts the two `B` matrices side by side, scaled by 0.2 and 0.8, so it has rank 64 and `lora_alpha` 128 and
+adds the same sum. It was written by `python -m guard.blend make` in the competition repository, with no
+training. `blend_provenance.json` holds the SHA-256 of both inputs, which are the weight files of the two
+repositories above, and the measured error: at most 2.1e-08 of a module's delta in the float32 file, and
+0.14% at worst once a server casts it to bfloat16.
+
+Serve it with vLLM over the merged SFT model with `--enable-lora --max-lora-rank 64`. The held-out and
+general results on the model card of andrew-yin/gpt-oss-20b-injection-guard-v2 were measured this way.

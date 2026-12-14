@@ -1,0 +1,92 @@
+# LoRA DPO of openai/gpt-oss-20b on guard's preference pairs (guard.build dpo), one GPU (H100 80GB, H200 or B200).
+#
+# Launch (Modal):  HALO_ROOT=<Halo checkout> modal run modal_jobs/train.py --method dpo --dataset data/dpo.jsonl --gpu H100
+# Launch (shell):  halo launch preference/dpo <resolved copy of this file> --root <Halo checkout, competition branch>
+# Citations as in configs/sft-gptoss20b-lora.yaml: Halo files relative to the Halo checkout (commit 4a6c0a60),
+# trl/ and transformers/ files inside the wheels Halo's uv.lock pins. tests/test_configs.py checks them all.
+# With use_peft the reference policy is the model with its adapter disabled, so no second model loads
+# (agent-docs/training-methods/preference/dpo.md:56). To run DPO on top of the SFT stage, merge the SFT adapter
+# (modal_jobs/train.py::merge_adapter) and pass the merged directory as --model; keep the sinks policy of that stage
+# (agent-docs/models/gpt-oss.md:78).
+# Every token of chosen and rejected is scored, analysis channel included, so DPO trains reasoning length
+# directly (halo/data/pipeline/prompt_completion.py:13-32).
+
+# --- Model ---
+model_name_or_path: openai/gpt-oss-20b  # trl/trainer/model_config.py:81
+model_revision: 6cee5e81ee83917806bbde320786a8fb61efebee  # trl/trainer/model_config.py:85
+model_init_kwargs:  # trl/trainer/dpo_config.py:161
+  router_aux_loss_coef: 0.001  # transformers/models/gpt_oss/configuration_gpt_oss.py:70; TRL weighs the aux term by the config's coefficient (agent-docs/models/gpt-oss.md:142)
+
+# ==== ATTENTION SINKS POLICY: same variable and options as configs/sft-gptoss20b-lora.yaml ====
+# Option A: reset_sinks: true + flash_attention_3 on Hopper (FA4 on B200); serve merged.
+# Option B (this file, chosen by the smoke test): reset_sinks: false + eager on Hopper (FA4 on B200); serve the adapter with --lora-modules.
+# Unpinned, DPO falls back to SDPA off Blackwell (halo/entrypoints/model_setup.py:105-110), so the kernel is pinned.
+reset_sinks: false  # halo/configs/script_arguments.py:85. Smoke test: reset sinks start SFT at loss 8.02 / token
+# accuracy 0.16 on a 20-step run, live sinks at 1.23 / 0.82 (same data, seed); live keeps step 0 equal to the base
+attn_implementation: eager  # trl/trainer/model_config.py:96; Hopper + live sinks (agent-docs/models/gpt-oss.md:41); flex gave the
+# same losses but ran 25% slower in the smoke test; train.py picks FA4 on B200
+
+# --- Chat format ---
+# The served template (guard/README.md, modal_jobs/eval.py): Halo's harmony template with the system header's
+# `Current date:` pinned (guard/render_check.py pinned_date_template), so training rows, served prompts and
+# reruns on other days are the same tokens. modal_jobs/train.py uploads this repository to /opt/guard.
+chat_template: /opt/guard/guard/assets/templates/gpt-oss-harmony-pinned-date.jinja  # halo/configs/script_arguments.py:229; an absolute path (halo/model_loading/tokenizer_setup.py:104-124)
+force_chat_template: true  # halo/configs/script_arguments.py:236
+tools_field: tools  # halo/configs/script_arguments.py:252; honoured by text DPO (halo/data/pipeline/preferences.py:342-362)
+reasoning_effort_field: reasoning_effort  # halo/configs/script_arguments.py:259
+
+# --- Dataset ---
+dataset: /mnt/halo/datasets/REPLACE-AT-LAUNCH-dpo.jsonl  # halo/configs/script_arguments.py:194; replaced at launch
+test_size: 0.05  # halo/configs/script_arguments.py:211
+
+# --- DPO (LoRA, beta 0.1, learning rate 5e-5) ---
+beta: 0.1  # trl/trainer/dpo_config.py:293
+loss_type:  # trl/trainer/dpo_config.py:241; a list in TRL 1.14.2
+- sigmoid
+learning_rate: 5.0e-05  # trl/trainer/dpo_config.py:155; the rate of two published gpt-oss-20b LoRA DPO runs, not the recipe's 5e-7
+num_train_epochs: 1  # transformers/training_args.py:778; one pass: this rate is 100x the recipe's, whose 2 epochs (examples/preference/gptoss/dpo-gptoss-20b-tulu3-prefmix-ep.yaml:27) would double the drift
+lr_scheduler_type: cosine  # transformers/training_args.py:788
+warmup_steps: 0.05  # transformers/training_args.py:798; ratio of total steps
+weight_decay: 0.0  # transformers/training_args.py:822
+max_grad_norm: 1.0  # transformers/training_args.py:866
+
+# --- LoRA: attention only (vLLM-loadable) ---
+use_peft: true  # trl/trainer/model_config.py:103
+lora_r: 32  # trl/trainer/model_config.py:107
+lora_alpha: 64  # trl/trainer/model_config.py:111
+lora_dropout: 0.0  # trl/trainer/model_config.py:115; disable_dropout zeroes it anyway (agent-docs/optimization/peft.md:120-125)
+lora_target_modules:  # trl/trainer/model_config.py:119
+- q_proj
+- k_proj
+- v_proj
+- o_proj
+
+# --- Lengths ---
+# DPO truncates prompt + reply from the end at max_length (keep_start), so an over-long prompt eats its reply
+# (agent-docs/reference/configuration-reference.md:31). The default 1024 is too small for guard rows. 1280 is
+# guard.render_check's suggestion on the CPU pipeline data; modal_jobs/train.py refuses to launch when the
+# real dataset's longest prompt + reply exceeds it.
+max_length: 1280  # trl/trainer/dpo_config.py:194
+
+# --- Schedule (one GPU) ---
+per_device_train_batch_size: 1  # transformers/training_args.py:777; one pair = chosen + rejected forwards
+per_device_eval_batch_size: 1  # transformers/training_args.py:1128
+gradient_accumulation_steps: 16  # transformers/training_args.py:849
+gradient_checkpointing: true  # trl/trainer/base_config.py:61
+
+# --- Evaluation, checkpoints, logging ---
+# Generating eval examples with HF generate on one GPU is slow and not needed (guard.eval measures the model).
+generate_eval_examples: false  # halo/configs/script_arguments.py:427; default true for DPO
+eval_strategy: steps  # transformers/training_args.py:1106; eval loss and reward accuracy on the held-out 5%
+eval_steps: 50  # transformers/training_args.py:1110
+save_strategy: steps  # transformers/training_args.py:1177
+save_steps: 100  # transformers/training_args.py:1183
+save_total_limit: 3  # transformers/training_args.py:1201
+save_only_model: true  # transformers/training_args.py:1171
+output_dir: /mnt/halo/checkpoints/REPLACE-AT-LAUNCH  # transformers/training_args.py:771; replaced at launch
+logging_steps: 1  # trl/trainer/base_config.py:54
+logging_first_step: true  # transformers/training_args.py:1010
+report_to: none  # transformers/training_args.py:1059
+seed: 42  # transformers/training_args.py:1293
+data_seed: 42  # transformers/training_args.py:1294
+dataloader_num_workers: 2  # transformers/training_args.py:1323; as examples/preference/gptoss/dpo-gptoss-20b-tulu3-prefmix-ep.yaml:54

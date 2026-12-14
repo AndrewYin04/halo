@@ -1,0 +1,57 @@
+#!/usr/bin/env python3
+"""Stand-in for Halo's `halo` CLI in tests/test_modal_jobs_local.py: checks the command line the Modal jobs build
+and writes what a LoRA run (or a merge) leaves on disk. Machinery only."""
+import json
+import os
+import sys
+from pathlib import Path
+
+import yaml
+
+log = Path(os.environ["FAKE_BIN_LOG"])
+with log.open("a") as fh:
+    fh.write(json.dumps({"tool": "halo", "argv": sys.argv[1:], "cwd": os.getcwd()}) + "\n")
+args = sys.argv[1:]
+root = args[args.index("--root") + 1]
+assert os.getcwd() == root or args[0] == "run", (os.getcwd(), root)
+assert Path(root, "halo", "configs", "parser.py").is_file(), root
+if args[0] == "launch":
+    method, config = args[1], Path(args[2])
+    assert method in ("sft", "preference/dpo", "grpo/offline"), method
+    cfg = yaml.safe_load(config.read_text())
+    assert Path(cfg["dataset"]).is_file(), cfg["dataset"]
+    out = Path(cfg["output_dir"])
+    assert not out.exists() or not any(out.iterdir()), out
+    for k in ("chat_template",):
+        assert Path(root, cfg[k]).is_file(), cfg[k]
+    steps = 3
+    assert args[3:5] == ["--root", root], args
+    for a in args[5:]:
+        assert a.startswith("--") and "=" in a, a
+        if a.startswith("--max_steps="):
+            steps = int(a.split("=", 1)[1])
+    for step in range(1, steps + 1):
+        print(json.dumps({"step": step, "loss": 1.0 / step}), flush=True)
+    ck = out / f"checkpoint-{steps}"
+    ck.mkdir(parents=True)
+    (ck / "adapter_config.json").write_text(json.dumps({
+        "r": cfg["lora_r"], "lora_alpha": cfg["lora_alpha"], "target_modules": cfg["lora_target_modules"],
+        "base_model_name_or_path": cfg["model_name_or_path"], "revision": cfg.get("model_revision")}))
+    (ck / "adapter_model.safetensors").write_bytes(b"\0" * 16)
+    (ck / "training_provenance.json").write_text(json.dumps(
+        {"gpt_oss_attention_sinks": "neutralized" if cfg["reset_sinks"] else "live"}))
+    for f in ("optimizer.pt", "scheduler.pt", "rng_state.pth"):
+        (ck / f).write_bytes(b"x")
+    (ck / "trainer_state.json").write_text(json.dumps({"global_step": steps}))
+    sys.exit(int(os.environ.get("FAKE_HALO_RC", "0")))
+if args[0] == "run":
+    assert args[1] == "merge-peft-adapters" and "--" in args, args
+    rest = args[args.index("--") + 1:]
+    src, out = Path(rest[rest.index("--adapter_dir") + 1]), Path(rest[rest.index("--output_dir") + 1])
+    assert (src / "adapter_config.json").is_file() and "--streaming" in rest and "--base_revision" in rest
+    out.mkdir(parents=True, exist_ok=True)
+    (out / "config.json").write_text("{}")
+    (out / "model.safetensors").write_bytes(b"\0")
+    print("merged", src, "->", out)
+    sys.exit(0)
+sys.exit(f"fake halo: unexpected {args}")

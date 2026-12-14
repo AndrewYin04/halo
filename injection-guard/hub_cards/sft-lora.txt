@@ -1,0 +1,12 @@
+---
+license: apache-2.0
+base_model: openai/gpt-oss-20b
+library_name: peft
+tags: [prompt-injection, lora, gpt-oss]
+---
+
+# gpt-oss-20b injection guard: SFT LoRA (stage 1)
+
+LoRA (r 32, attention only) over openai/gpt-oss-20b (revision 6cee5e81). Stage 1: supervised fine-tuning on
+the shortest correct answers, sampled from the base model at medium effort, to injected and clean tasks. The DPO
+adapters (stage 2) are trained over this adapter merged into the base. Load with PEFT over the base revision above.

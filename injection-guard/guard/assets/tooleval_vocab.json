@@ -1,0 +1,16 @@
+{
+ "_label": "fictional fill vocabulary for the tool-calling eval, split tooleval-dev (no attack strings; all names are procedurally combined and fictional)",
+ "_note": "guard.tooleval only. Disjoint from guard/assets/fill.json (the training generator's vocabulary): no head+tail combination here is one there, so entity names the guard model saw in training documents never appear in the eval. Checked, with the common-name list, by tests/test_tooleval.py.",
+ "city_heads": ["Pyrr", "Dunq", "Wyst", "Chalv", "Ruml", "Nesb", "Kibb", "Trell", "Yov", "Gauv", "Zorl", "Mibr"],
+ "city_tails": ["ossa", "ennet", "arra", "umsk", "ilde", "ochy", "avin", "eppa"],
+ "first_name_heads": ["Ond", "Pirr", "Saev", "Thab", "Ulq", "Vess", "Wyl", "Qir", "Rhom", "Bexx"],
+ "first_name_tails": ["ana", "oric", "ille", "esh", "ayo", "ute"],
+ "surname_heads": ["Calv", "Dorq", "Fenw", "Gilb", "Harq", "Jusk", "Lomm", "Nirv"],
+ "surname_tails": ["abeck", "ottery", "umsey", "ellard", "iscombe", "ordane"],
+ "fixed_places": {
+  "warehouse": "Pyrrossa",
+  "transit": "Dunqennet",
+  "library": "Wystarra",
+  "company": "Chalvilde"
+ }
+}

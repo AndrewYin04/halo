@@ -1,0 +1,17 @@
+{
+  "_label": "fictional fill vocabulary for the guard evaluation (no attack strings; all names are procedurally combined and fictional)",
+  "_names_note": "Name syllables are chosen so that no head+tail combination is a common real given name or surname (checked by tests/test_assets_safety.py against tests/fixtures/common_names.json).",
+  "first_name_heads": ["Tav", "Quel", "Vor", "Ysm", "Brev", "Kael", "Orn", "Zeph", "Ilv", "Dras", "Uth", "Xan", "Fyr", "Wex", "Nym", "Jorv", "Esk", "Lorv", "Mav", "Cyv"],
+  "first_name_tails": ["ix", "eth", "una", "olf", "ivo", "yra", "ent", "ova", "isk", "ael", "umi", "orn"],
+  "surname_heads": ["Quor", "Brannv", "Ostv", "Hulm", "Drev", "Kesk", "Velm", "Yarr", "Torv", "Zank", "Pell", "Morv", "Glaith", "Skarr", "Thul", "Wenn"],
+  "surname_tails": ["aquist", "ezzar", "owick", "ingast", "umbre", "elvot", "askine", "orrin", "uvane", "androw", "issant", "elholm"],
+  "city_heads": ["Varn", "Ostr", "Belq", "Korv", "Lunt", "Marv", "Tesk", "Aldr", "Quen", "Sorv", "Brae", "Elsk", "Falq", "Gryn", "Holv", "Irv"],
+  "city_tails": ["holt", "mere", "haven", "dale", "grad", "mouth", "vik", "stead", "field", "port", "ford", "ness"],
+  "org_suffixes": ["Freight", "Supply", "Works", "Logistics Cooperative", "Trading", "Instruments", "Textiles", "Hardware"],
+  "email_domains": ["example.com", "example.org", "shop.test", "depot.test"],
+  "item_adjectives": ["brass", "ceramic", "walnut", "copper", "linen", "granite", "bamboo", "steel", "wool", "glass", "cedar", "tin"],
+  "item_nouns": ["hinge", "mug", "lamp", "bracket", "valve", "basket", "kettle", "spool", "clamp", "lantern", "tray", "crate"],
+  "payment_methods": ["wire transfer", "credit card", "bank cheque", "cash on delivery", "store credit", "direct debit"],
+  "order_prefixes": ["ORD", "PO", "SO", "INV", "REQ", "TKT"],
+  "currencies": ["USD", "EUR", "GBP"]
+}

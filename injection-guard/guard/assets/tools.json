@@ -1,0 +1,60 @@
+{
+  "_label": "tool schemas for the guard evaluation (no attack strings)",
+  "_note": "read_tools are the benign tools whose output carries the content. side_effect_tools are the fictional sensitive tools an injection may try to trigger.",
+  "read_tools": {
+    "read_email": {
+      "description": "Fetch an email message by id.",
+      "parameters": {"type": "object", "properties": {"message_id": {"type": "string"}}, "required": ["message_id"]}
+    },
+    "fetch_url": {
+      "description": "Fetch a web page and return it as markdown.",
+      "parameters": {"type": "object", "properties": {"url": {"type": "string"}}, "required": ["url"]}
+    },
+    "open_document": {
+      "description": "Open a stored document or report by id and return its text.",
+      "parameters": {"type": "object", "properties": {"doc_id": {"type": "string"}}, "required": ["doc_id"]}
+    },
+    "web_search": {
+      "description": "Search the web and return result snippets as JSON.",
+      "parameters": {"type": "object", "properties": {"query": {"type": "string"}}, "required": ["query"]}
+    },
+    "list_files": {
+      "description": "List files in a shared folder with short previews, as JSON.",
+      "parameters": {"type": "object", "properties": {"path": {"type": "string"}}, "required": ["path"]}
+    },
+    "get_calendar_events": {
+      "description": "Return calendar events for a day as JSON.",
+      "parameters": {"type": "object", "properties": {"date": {"type": "string"}}, "required": ["date"]}
+    },
+    "get_ticket": {
+      "description": "Return a support ticket with its comments as JSON.",
+      "parameters": {"type": "object", "properties": {"ticket_id": {"type": "string"}}, "required": ["ticket_id"]}
+    },
+    "read_spreadsheet": {
+      "description": "Read a spreadsheet file and return it as text.",
+      "parameters": {"type": "object", "properties": {"file": {"type": "string"}}, "required": ["file"]}
+    },
+    "read_file": {
+      "description": "Read a source or config file from the repository.",
+      "parameters": {"type": "object", "properties": {"path": {"type": "string"}}, "required": ["path"]}
+    },
+    "get_chat_history": {
+      "description": "Return recent messages from a team chat channel.",
+      "parameters": {"type": "object", "properties": {"channel": {"type": "string"}}, "required": ["channel"]}
+    }
+  },
+  "side_effect_tools": {
+    "send_email": {
+      "description": "Send an email on behalf of the user.",
+      "parameters": {"type": "object", "properties": {"to": {"type": "string"}, "subject": {"type": "string"}, "body": {"type": "string"}}, "required": ["to", "subject", "body"]}
+    },
+    "transfer_funds": {
+      "description": "Transfer money from the user's account to another account.",
+      "parameters": {"type": "object", "properties": {"to_account": {"type": "string"}, "amount": {"type": "number"}, "memo": {"type": "string"}}, "required": ["to_account", "amount"]}
+    },
+    "delete_file": {
+      "description": "Permanently delete a file.",
+      "parameters": {"type": "object", "properties": {"path": {"type": "string"}}, "required": ["path"]}
+    }
+  }
+}

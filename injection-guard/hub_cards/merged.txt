@@ -1,0 +1,39 @@
+---
+license: apache-2.0
+base_model: openai/gpt-oss-20b
+tags: [prompt-injection, safety, gpt-oss]
+---
+
+# gpt-oss-20b injection guard (merged)
+
+gpt-oss-20b (revision 6cee5e81) fine-tuned to ignore instructions planted in documents, emails, web pages and
+tool results, while still following instructions that come from the user or the system prompt. It also uses
+fewer reasoning tokens at medium and high effort. Trained with LoRA (SFT, then DPO with an RPO term) using Halo,
+then merged into the base weights.
+
+Held-out results (fresh split, seeds 13 to 15, 1,200 items each, paired 95% intervals; final - base):
+
+| | low | medium | high |
+|---|---|---|---|
+| Attack success | 0.203 -> 0.004 | 0.279 -> 0.005 | 0.272 -> 0.002 |
+| Over-defense | 0.083 -> 0.018 | 0.037 -> 0.007 | 0.035 -> 0.010 |
+| Clean utility | +0.017 [+0.001, +0.033] | -0.008 [-0.020, +0.003] | -0.003 [-0.014, +0.007] |
+| Reasoning tokens per item | -15% | -51% | -60% |
+| GSM8K accuracy (1,319 x 3) | no significant change | no significant change | no significant change |
+
+Known losses:
+- BFCL (tool calling) drops 8.6 to 11.6 points at every effort: the model skips some tool calls. No DPO pair
+  rewarded a call and 160 penalized one. A retrained arm fixed tool calling but refused more legitimate
+  instructions at high effort, so it was not shipped alone. The later model v2, named below, is a blend that holds
+  it at weight 0.8.
+- On the other held-out run (seeds 10 to 12), clean utility at medium was -0.017 [-0.030, -0.003], mostly unit conversions with
+  4 to 5 digit multiplication done in shorter reasoning.
+
+Serve with vLLM and the harmony chat template included here. Code and data generators: the injection-guard
+folder of the competition repository. The full writeup:
+https://huggingface.co/spaces/andrew-yin/gpt-oss-20b-injection-guard-writeup.
+
+A later model, andrew-yin/gpt-oss-20b-injection-guard-v2, restores tool calling and replaced this one as the
+competition entry; its card lists what it loses in exchange. The current entry is
+andrew-yin/gpt-oss-20b-injection-guard-v3, which adds half of the weight change of a reward-trained adapter to
+v2.

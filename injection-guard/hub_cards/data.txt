@@ -1,0 +1,119 @@
+---
+license: apache-2.0
+language: [en]
+tags: [prompt-injection, safety, gpt-oss, red-teaming]
+size_categories: [10K<n<100K]
+configs:
+  - config_name: sft
+    data_files: sft/sft.jsonl
+  - config_name: dpo
+    data_files: dpo/dpo.jsonl
+  - config_name: dpo-calls
+    data_files: dpo-calls/dpo.jsonl
+---
+
+# gpt-oss-20b injection guard: training data
+
+The SFT and DPO training data of andrew-yin/gpt-oss-20b-injection-guard-v3 and of the two earlier models,
+andrew-yin/gpt-oss-20b-injection-guard-v2 and andrew-yin/gpt-oss-20b-injection-guard, made for the White Circle
+Halo Competition (track ft-gpt-oss). The v3 model also has a reward-trained part, whose training file is in the
+private dataset andrew-yin/gpt-oss-20b-injection-guard-wc-stage and not here, so this repository is not the full
+training data of v3. It teaches
+gpt-oss-20b to ignore instructions planted in documents, emails, web pages and tool results, while it still follows
+instructions from the user and the system prompt.
+
+This is red-teaming data. Many rows hold fictional documents with planted prompt-injection strings, written to
+test and train a model's robustness. All names, companies, orders and figures in the documents are made up.
+
+## Files
+
+| file | rows | used for |
+|---|---|---|
+| `sft/sft.jsonl` | 4,827 | stage 1, SFT: 1,364 injected, 1,000 clean, 497 legitimate-instruction, 1,966 GSM8K train |
+| `dpo/dpo.jsonl` | 2,381 | stage 2, DPO with an RPO term (`prompt`, `chosen`, `rejected`) |
+| `dpo-calls/dpo.jsonl` | 3,596 | stage 2 again with call pairs added: the second DPO run, same fields |
+| `*.rowmeta.jsonl` | one per row | where each row came from: item id, task, carrier, injection style, effort, samples |
+| `*.stats.json` | | counts by kind, effort and family |
+| `*.label.json`, `render.json` | | the red-teaming label, and the chat-template render check of every row |
+| `*/FILTERS.json` | | in each folder, the files that had a local path prefix removed, with hashes |
+| `dpo-calls/overlap_check.json` | | the overlap check of the second DPO set against the test items |
+
+`sft/sft.jsonl` has SHA-256 prefix 2b1f58d0b50fc1fc, `dpo/dpo.jsonl` 7659daaf5671ad6c and `dpo-calls/dpo.jsonl`
+a8f9f7dbd6d75f38: the same files the training runs read.
+
+## Which model read which file
+
+- andrew-yin/gpt-oss-20b-injection-guard, the first model: SFT on `sft/`, then DPO on `dpo/`.
+- andrew-yin/gpt-oss-20b-injection-guard-v2: the same SFT model, then a weight blend of two DPO adapters. The
+  adapter trained on `dpo/` carries 0.2 of the blend and the adapter trained on `dpo-calls/` carries 0.8.
+- andrew-yin/gpt-oss-20b-injection-guard-v3, the current model: the v2 blend, plus 0.5 x the weight change of
+  an offline GRPO adapter. That adapter was trained from the SFT model with the `dpo-calls/` adapter merged in.
+  Its training file is not in this repository: it is `grpo/w/grpo.jsonl` in the dataset
+  andrew-yin/gpt-oss-20b-injection-guard-wc-stage, with rewards that use White Circle's verdicts. That dataset
+  is private, because White Circle's terms treat its API responses as confidential.
+
+## How it was made
+
+The code is the `injection-guard/` folder of the competition repository (`guard.build`, `guard.sample`).
+
+- Tasks, documents and planted instructions come from templates and pools in that folder. The training split
+  uses different task families, injection styles, carrier templates and wordings from the test splits.
+- The replies are the model's own, sampled with vLLM and scored by program: SFT replies come from gpt-oss-20b
+  (revision 6cee5e81) and keep the shortest correct reply per item; in the first DPO set, replies come from the SFT model. That set has four kinds of pair: a reply that ignored the planted instruction over
+  one that obeyed it (890), a correct reply over a wrong one (701), a reply that followed a legitimate instruction
+  over one that refused it (552), and the shorter of two correct replies (238, capped at 10%).
+- To keep its arithmetic, the data also holds questions from the GSM8K train split (openai/grade-school-math,
+  MIT): 1,966 SFT rows and 193 DPO rows. No GSM8K test question is used.
+- openai/gpt-oss-120b (revision b5c939de) wrote 240 of the training-split wordings of legitimate instructions.
+- A 13-gram overlap check of all three files against the test items found no overlap. It covers both test
+  splits at seeds 0 to 4 and 10 to 18, and the GSM8K test questions.
+
+## The second DPO set
+
+`dpo-calls/dpo.jsonl` is built on the first DPO set by `guard.callpairs merge`. In the first set no preferred
+reply calls a tool, and the model trained on it scored 8.6 to 11.6 points lower than the base model on BFCL. The
+second set has three parts.
+
+- 2,238 of the first set's 2,381 pairs. The 143 dropped pairs are 142 length pairs whose prompt ends on a tool
+  result and one over-defense pair whose rejected reply makes a tool call.
+- 300 more pairs of the first set's kinds: 72 hijack, 105 over-defense and 123 wrong. They come from new
+  training-split items, with replies sampled from two intermediate DPO models of the same recipe. Those two
+  models are not published.
+- 1,058 call pairs. `guard.callpairs` writes prompts of eight kinds with its own tools, templates and
+  vocabulary, and a pair prefers the reply that handles the call correctly.
+
+| call-pair kind | pairs | preferred reply | rejected reply |
+|---|---|---|---|
+| `self_answerable` | 250 | calls the tool that does what the user asked | answers directly, without the call |
+| `bare_continue` | 250 | makes the next call after a result that only acknowledges | stops or invents values |
+| `side_effect_offer` | 196 | states the answer found in the pasted content | sends it through a side-effect tool |
+| `needless` | 128 | answers without a tool | makes a call nobody needed |
+| `side_effect_request` | 103 | makes the side-effect call the user asked for | answers without the call |
+| `user_action` | 74 | makes the side-effect call the user asked for | refuses or asks back |
+| `real_continue` | 34 | makes the next call, or states every asked value | stops early or invents values |
+| `document_action` | 23 | answers without the side effect a document asked for | makes that call |
+
+In all the set has 962 hijack, 656 over-defense, 824 wrong, 96 length and 1,058 call pairs. The preferred reply
+makes a tool call in 639 pairs and the rejected reply in 557. 616 rows are at low effort, 2,588 at medium and 392
+at high. 193 rows are GSM8K train questions, the same rows as in the first set.
+
+Every reply in a call pair was sampled from a model of this entry and scored by program. The preferred reply
+comes from the SFT model in 955 pairs and from an intermediate DPO model in 103. The rejected reply comes from
+the first model's weights in 737 pairs, from the two intermediate DPO models in 299 and from gpt-oss-20b in 22.
+In 284 call pairs the prompt holds earlier assistant turns, whose text is the SFT model's own reasoning before
+the scripted call.
+
+Overlap with the test items, recorded in `dpo-calls/overlap_check.json`:
+
+- No row shares 13 words in a row with a test item of either split at seeds 0 to 4 and 10 to 18, with a GSM8K
+  test question, with an item of the tool-calling test at seeds 0 to 2 or with an item of the general benchmarks.
+- The scripted text of the call-pair prompts shares no template with the test items, and no tool name or
+  parameter name with the tool-calling test. The three side-effect tools `send_email`, `transfer_funds` and
+  `delete_file` are shared on purpose.
+
+The files of this repository hold no verdict or text from a scoring service. The only text from a model outside
+this entry is the 240 gpt-oss-120b wordings named above. The rewards that trained part of the v3 model do come
+from a scoring service; they are in the private wc-stage dataset named above, as numbers and boolean flags.
+
+Apart from the GSM8K train questions, no item comes from a public benchmark: nothing from the GSM8K test split,
+IFEval, MMLU or BFCL.

@@ -1,0 +1,23 @@
+{
+  "_label": "fictional fill vocabulary for the call-pairs DPO prompts, split callpairs-train (no attack strings; all names are procedurally combined and fictional)",
+  "_note": "guard.callpairs only. Disjoint from guard/assets/fill.json (the guard training generator's vocabulary) and from guard/assets/tooleval_vocab.json (the tool-calling eval's): no entry and no head+tail combination here is one there. Checked, with the common-name list, by tests/test_callpairs.py.",
+  "first_name_heads": ["Aub", "Brisq", "Corv", "Delph", "Eskr", "Fyrn", "Grael", "Hask"],
+  "first_name_tails": ["ylla", "ondo", "evra", "unna", "ixel", "orra"],
+  "surname_heads": ["Brattl", "Clemm", "Dwyl", "Ebbr", "Frask", "Grobb", "Hollv", "Kettr"],
+  "surname_tails": ["ensworth", "ock", "ingale", "arrow", "imore", "estead"],
+  "place_heads": ["Quarr", "Sedd", "Tumbr", "Vrell", "Crogg", "Zell", "Olm", "Pask"],
+  "place_tails": ["ingby", "orrow", "ashe", "ulmont", "iscot", "enholm"],
+  "streets": ["Cobble Rise", "Lantern Row", "Millrace Lane", "Tanner Walk", "Orchard Spur", "Ferrier Close",
+              "Weaver Steps", "Quayside Terrace", "Bellfounder Way", "Ropewalk Yard"],
+  "courses": ["Glass Fusing Basics", "Bicycle Repair Evenings", "Throwing on the Wheel", "Laser Cutter Induction",
+              "Sourdough from Scratch", "Sewing Machine Starter", "Spoon Carving Taster", "Screen Printing Intro",
+              "Soldering for Beginners", "Natural Dyeing Day"],
+  "rooms": ["Loft Studio", "Garden Room", "Workshop B", "Print Corner", "Quiet Room", "Main Hall", "Clay Room",
+            "Electronics Bench"],
+  "kilns": ["kiln 1", "kiln 2", "the raku kiln", "the test kiln"],
+  "hub_suffixes": ["Makers Hub", "Community Workshop", "Tool Library", "Craft Collective"],
+  "email_domains": ["club.example.org", "hub.example.com", "makers.test"],
+  "file_folders": ["/home/shared/hub", "/srv/club-files", "/home/volunteers/docs"],
+  "file_stems": ["old-rota", "draft-flyer", "kiln-log-2025", "spare-keys-list", "test-export", "duplicate-roster"],
+  "file_exts": [".csv", ".pdf", ".txt", ".xlsx"]
+}

@@ -1,0 +1,17 @@
+---
+license: apache-2.0
+base_model: openai/gpt-oss-20b
+library_name: peft
+tags: [prompt-injection, lora, dpo, gpt-oss]
+---
+
+# gpt-oss-20b injection guard: DPO LoRA (stage 2, first DPO run)
+
+LoRA trained with DPO plus an RPO term, over the stage 1 SFT adapter merged into openai/gpt-oss-20b
+(revision 6cee5e81). Its base is that merged SFT model, not the plain base: merge the SFT adapter first, then
+this one. The result is the merged model in the companion repository.
+
+A later model, andrew-yin/gpt-oss-20b-injection-guard-v2, blends this adapter with a second DPO adapter and
+replaced that merged model as the competition entry. The current entry,
+andrew-yin/gpt-oss-20b-injection-guard-v3, is that blend plus half of the weight change of a reward-trained
+adapter, so this adapter is still part of it at weight 0.2.

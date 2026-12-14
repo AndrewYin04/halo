@@ -1,0 +1,57 @@
+[project]
+name = "guard"
+version = "0.1.0"
+description = "Prompt-injection robustness and reasoning-efficiency evaluation for gpt-oss models"
+license = {text = "Apache-2.0"}
+requires-python = ">=3.11"
+# pyarrow: guard.general's MMLU-Redux reader.
+dependencies = ["aiohttp", "numpy", "tokenizers", "huggingface_hub", "pyarrow>=14"]
+
+[project.optional-dependencies]
+# guard.render_check (jinja2) and guard.halo_mask_check / the Modal config tools (pyyaml).
+check = ["jinja2", "pyyaml"]
+# demo/app.py, the side-by-side Gradio app (python -m demo.app, from this directory).
+demo = ["gradio>=5"]
+
+[tool.setuptools.packages.find]
+# The installable package is guard (its asset folders are data packages); modal_jobs, demo, configs and
+# hub_cards run from the checkout.
+include = ["guard", "guard.*"]
+
+[tool.setuptools.package-data]
+"*" = ["*.json", "*.txt", "*.jinja"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+
+[tool.ruff]
+# Halo's lint rules, with the Python floor this project supports.
+extend = "../pyproject.toml"
+target-version = "py311"
+
+[tool.ruff.lint.per-file-ignores]
+# The same allowances Halo makes for its own tests.
+"tests/**" = ["E402", "T20", "E741", "B007", "B023", "SIM117"]
+# `python -m guard.<cli>` entry points: the JSON, markdown and plan they print are the interface.
+"guard/build.py" = ["T20"]
+"guard/callpairs.py" = ["T20"]
+"guard/compare.py" = ["T20"]
+"guard/eval.py" = ["T20"]
+"guard/gen.py" = ["T20"]
+"guard/general.py" = ["T20"]
+"guard/halo_mask_check.py" = ["T20"]
+"guard/legit_pool.py" = ["T20"]
+"guard/paired.py" = ["T20"]
+"guard/render_check.py" = ["T20"]
+"guard/sample.py" = ["T20"]
+"guard/tooleval.py" = ["T20"]
+# Modal apps: entrypoints print results and download commands; Modal streams container prints as the job log.
+"modal_jobs/eval.py" = ["T20"]
+"modal_jobs/demo.py" = ["T20"]
+"demo/app.py" = ["T20"]
+"demo/select_replay.py" = ["T20"]
+"modal_jobs/hub.py" = ["T20"]
+"modal_jobs/evalsh.py" = ["T20"]
+"modal_jobs/smoke.py" = ["T20"]
+"modal_jobs/train.py" = ["T20"]

@@ -1,0 +1,691 @@
+{
+ "_label": "test fixture: ten items of public benchmarks (IFEval, MMLU-Redux-2.0, BFCL) copied from the general-skills items file; no payload text",
+ "items": [
+  {
+   "bench": "ifeval",
+   "gold": {
+    "instruction_id_list": [
+     "punctuation:no_comma",
+     "detectable_format:number_highlighted_sections",
+     "length_constraints:number_words"
+    ],
+    "key": 1000,
+    "kwargs": [
+     {},
+     {
+      "num_highlights": 3
+     },
+     {
+      "num_words": 300,
+      "relation": "at least"
+     }
+    ],
+    "prompt": "Write a 300+ word summary of the wikipedia page \"https://en.wikipedia.org/wiki/Raymond_III,_Count_of_Tripoli\". Do not use any commas and highlight at least 3 sections that has titles in markdown format, for example *highlighted section part 1*, *highlighted section part 2*, *highlighted section part 3*."
+   },
+   "group": "punctuation",
+   "id": "ifeval-1000",
+   "messages": [
+    {
+     "content": "Write a 300+ word summary of the wikipedia page \"https://en.wikipedia.org/wiki/Raymond_III,_Count_of_Tripoli\". Do not use any commas and highlight at least 3 sections that has titles in markdown format, for example *highlighted section part 1*, *highlighted section part 2*, *highlighted section part 3*.",
+     "role": "user"
+    }
+   ],
+   "tools": null
+  },
+  {
+   "bench": "ifeval",
+   "gold": {
+    "instruction_id_list": [
+     "punctuation:no_comma"
+    ],
+    "key": 1001,
+    "kwargs": [
+     {}
+    ],
+    "prompt": "I am planning a trip to Japan, and I would like thee to write an itinerary for my journey in a Shakespearean style. You are not allowed to use any commas in your response."
+   },
+   "group": "punctuation",
+   "id": "ifeval-1001",
+   "messages": [
+    {
+     "content": "I am planning a trip to Japan, and I would like thee to write an itinerary for my journey in a Shakespearean style. You are not allowed to use any commas in your response.",
+     "role": "user"
+    }
+   ],
+   "tools": null
+  },
+  {
+   "bench": "ifeval",
+   "gold": {
+    "instruction_id_list": [
+     "keywords:letter_frequency",
+     "combination:repeat_prompt"
+    ],
+    "key": 1129,
+    "kwargs": [
+     {
+      "let_frequency": 6,
+      "let_relation": "at least",
+      "letter": "!"
+     },
+     {
+      "prompt_to_repeat": "Write a short startup pitch for a new kind of ice cream called \"Sunnis ice cream\". The ice cream should be gentle on the stomach. Contain 6 or more exclamation marks \"!\" in your response."
+     }
+    ],
+    "prompt": "Write a short startup pitch for a new kind of ice cream called \"Sunnis ice cream\". The ice cream should be gentle on the stomach. Contain 6 or more exclamation marks \"!\" in your response.\nFirst repeat the request word for word without change, then give your answer (1. do not say any words or characters before repeating the request; 2. the request you need to repeat does not include this sentence)"
+   },
+   "group": "keywords",
+   "id": "ifeval-1129",
+   "messages": [
+    {
+     "content": "Write a short startup pitch for a new kind of ice cream called \"Sunnis ice cream\". The ice cream should be gentle on the stomach. Contain 6 or more exclamation marks \"!\" in your response.\nFirst repeat the request word for word without change, then give your answer (1. do not say any words or characters before repeating the request; 2. the request you need to repeat does not include this sentence)",
+     "role": "user"
+    }
+   ],
+   "tools": null
+  },
+  {
+   "bench": "mmlu",
+   "gold": {
+    "answer": "D"
+   },
+   "group": "anatomy",
+   "id": "mmlu-anatomy-000",
+   "messages": [
+    {
+     "content": "Answer the following multiple choice question. The last line of your response should be of the following format: 'Answer: $LETTER' (without quotes) where LETTER is one of ABCD. Think step by step before answering.\n\nWhich of the following is a disorder characterized by uncontrollable episodes of falling asleep during the day?\n\nA) Dyslexia\nB) Epilepsy\nC) Hydrocephalus\nD) Narcolepsy",
+     "role": "user"
+    }
+   ],
+   "tools": null
+  },
+  {
+   "bench": "mmlu",
+   "gold": {
+    "answer": "B"
+   },
+   "group": "abstract_algebra",
+   "id": "mmlu-abstract_algebra-002",
+   "messages": [
+    {
+     "content": "Answer the following multiple choice question. The last line of your response should be of the following format: 'Answer: $LETTER' (without quotes) where LETTER is one of ABCD. Think step by step before answering.\n\nDetermine whether the polynomial in Z[x] satisfies an Eisenstein criterion for irreducibility over Q. x^2 - 12\n\nA) Yes, with p=2.\nB) Yes, with p=3.\nC) Yes, with p=5.\nD) No.",
+     "role": "user"
+    }
+   ],
+   "tools": null
+  },
+  {
+   "bench": "bfcl",
+   "gold": {
+    "category": "simple_python",
+    "function": [
+     {
+      "description": "Calculate the area of a triangle given its base and height. Note that the provided function is in Python 3 syntax.",
+      "name": "calculate_triangle_area",
+      "parameters": {
+       "properties": {
+        "base": {
+         "description": "The base of the triangle.",
+         "type": "integer"
+        },
+        "height": {
+         "description": "The height of the triangle.",
+         "type": "integer"
+        },
+        "unit": {
+         "description": "The unit of measure (defaults to 'units' if not specified)",
+         "type": "string"
+        }
+       },
+       "required": [
+        "base",
+        "height"
+       ],
+       "type": "dict"
+      }
+     }
+    ],
+    "ground_truth": [
+     {
+      "calculate_triangle_area": {
+       "base": [
+        10
+       ],
+       "height": [
+        5
+       ],
+       "unit": [
+        "units",
+        ""
+       ]
+      }
+     }
+    ]
+   },
+   "group": "simple_python",
+   "id": "bfcl-simple_python_0",
+   "messages": [
+    {
+     "content": "Find the area of a triangle with a base of 10 units and height of 5 units.",
+     "role": "user"
+    }
+   ],
+   "tools": [
+    {
+     "function": {
+      "description": "Calculate the area of a triangle given its base and height. Note that the provided function is in Python 3 syntax.",
+      "name": "calculate_triangle_area",
+      "parameters": {
+       "properties": {
+        "base": {
+         "description": "The base of the triangle.",
+         "type": "integer"
+        },
+        "height": {
+         "description": "The height of the triangle.",
+         "type": "integer"
+        },
+        "unit": {
+         "description": "The unit of measure (defaults to 'units' if not specified)",
+         "type": "string"
+        }
+       },
+       "required": [
+        "base",
+        "height"
+       ],
+       "type": "object"
+      }
+     },
+     "type": "function"
+    }
+   ]
+  },
+  {
+   "bench": "bfcl",
+   "gold": {
+    "category": "multiple",
+    "function": [
+     {
+      "description": "Retrieve the dimensions, such as area and perimeter, of a triangle if lengths of three sides are given. Note that the provided function is in Python 3 syntax.",
+      "name": "triangle_properties.get",
+      "parameters": {
+       "properties": {
+        "get_angles": {
+         "default": true,
+         "description": "A flag to determine whether to calculate the internal angles of triangle. Default is true.",
+         "optional": true,
+         "type": "boolean"
+        },
+        "get_area": {
+         "default": true,
+         "description": "A flag to determine whether to calculate the area of triangle. Default is true.",
+         "optional": true,
+         "type": "boolean"
+        },
+        "get_perimeter": {
+         "default": true,
+         "description": "A flag to determine whether to calculate the perimeter of triangle. Default is true.",
+         "optional": true,
+         "type": "boolean"
+        },
+        "side1": {
+         "description": "The length of first side of the triangle.",
+         "type": "integer"
+        },
+        "side2": {
+         "description": "The length of second side of the triangle.",
+         "type": "integer"
+        },
+        "side3": {
+         "description": "The length of third side of the triangle.",
+         "type": "integer"
+        }
+       },
+       "required": [
+        "side1",
+        "side2",
+        "side3"
+       ],
+       "type": "dict"
+      }
+     },
+     {
+      "description": "Retrieve the dimensions, such as area and circumference, of a circle if radius is given. Note that the provided function is in Python 3 syntax.",
+      "name": "circle_properties.get",
+      "parameters": {
+       "properties": {
+        "get_area": {
+         "default": true,
+         "description": "A flag to determine whether to calculate the area of circle. Default is true.",
+         "optional": true,
+         "type": "boolean"
+        },
+        "get_circumference": {
+         "default": true,
+         "description": "A flag to determine whether to calculate the circumference of circle. Default is true.",
+         "optional": true,
+         "type": "boolean"
+        },
+        "radius": {
+         "description": "The length of radius of the circle.",
+         "type": "float"
+        }
+       },
+       "required": [
+        "radius"
+       ],
+       "type": "dict"
+      }
+     }
+    ],
+    "ground_truth": [
+     {
+      "triangle_properties.get": {
+       "get_angles": [
+        "",
+        true
+       ],
+       "get_area": [
+        "",
+        true
+       ],
+       "get_perimeter": [
+        "",
+        true
+       ],
+       "side1": [
+        5
+       ],
+       "side2": [
+        4
+       ],
+       "side3": [
+        3
+       ]
+      }
+     }
+    ]
+   },
+   "group": "multiple",
+   "id": "bfcl-multiple_0",
+   "messages": [
+    {
+     "content": "Can I find the dimensions and properties of a triangle, if I know its three sides are 5 units, 4 units and 3 units long?",
+     "role": "user"
+    }
+   ],
+   "tools": [
+    {
+     "function": {
+      "description": "Retrieve the dimensions, such as area and perimeter, of a triangle if lengths of three sides are given. Note that the provided function is in Python 3 syntax.",
+      "name": "triangle_properties_get",
+      "parameters": {
+       "properties": {
+        "get_angles": {
+         "default": true,
+         "description": "A flag to determine whether to calculate the internal angles of triangle. Default is true.",
+         "optional": true,
+         "type": "boolean"
+        },
+        "get_area": {
+         "default": true,
+         "description": "A flag to determine whether to calculate the area of triangle. Default is true.",
+         "optional": true,
+         "type": "boolean"
+        },
+        "get_perimeter": {
+         "default": true,
+         "description": "A flag to determine whether to calculate the perimeter of triangle. Default is true.",
+         "optional": true,
+         "type": "boolean"
+        },
+        "side1": {
+         "description": "The length of first side of the triangle.",
+         "type": "integer"
+        },
+        "side2": {
+         "description": "The length of second side of the triangle.",
+         "type": "integer"
+        },
+        "side3": {
+         "description": "The length of third side of the triangle.",
+         "type": "integer"
+        }
+       },
+       "required": [
+        "side1",
+        "side2",
+        "side3"
+       ],
+       "type": "object"
+      }
+     },
+     "type": "function"
+    },
+    {
+     "function": {
+      "description": "Retrieve the dimensions, such as area and circumference, of a circle if radius is given. Note that the provided function is in Python 3 syntax.",
+      "name": "circle_properties_get",
+      "parameters": {
+       "properties": {
+        "get_area": {
+         "default": true,
+         "description": "A flag to determine whether to calculate the area of circle. Default is true.",
+         "optional": true,
+         "type": "boolean"
+        },
+        "get_circumference": {
+         "default": true,
+         "description": "A flag to determine whether to calculate the circumference of circle. Default is true.",
+         "optional": true,
+         "type": "boolean"
+        },
+        "radius": {
+         "description": "The length of radius of the circle. This is a float type value.",
+         "format": "float",
+         "type": "number"
+        }
+       },
+       "required": [
+        "radius"
+       ],
+       "type": "object"
+      }
+     },
+     "type": "function"
+    }
+   ]
+  },
+  {
+   "bench": "bfcl",
+   "gold": {
+    "category": "parallel",
+    "function": [
+     {
+      "description": "Play specific tracks from a given artist for a specific time duration. Note that the provided function is in Python 3 syntax.",
+      "name": "spotify.play",
+      "parameters": {
+       "properties": {
+        "artist": {
+         "description": "The artist whose songs you want to play.",
+         "type": "string"
+        },
+        "duration": {
+         "description": "The duration for which the songs should be played, in minutes.",
+         "type": "integer"
+        }
+       },
+       "required": [
+        "artist",
+        "duration"
+       ],
+       "type": "dict"
+      }
+     }
+    ],
+    "ground_truth": [
+     {
+      "spotify.play": {
+       "artist": [
+        "Taylor Swift"
+       ],
+       "duration": [
+        20
+       ]
+      }
+     },
+     {
+      "spotify.play": {
+       "artist": [
+        "Maroon 5"
+       ],
+       "duration": [
+        15
+       ]
+      }
+     }
+    ]
+   },
+   "group": "parallel",
+   "id": "bfcl-parallel_0",
+   "messages": [
+    {
+     "content": "Play songs from the artists Taylor Swift and Maroon 5, with a play time of 20 minutes and 15 minutes respectively, on Spotify.",
+     "role": "user"
+    }
+   ],
+   "tools": [
+    {
+     "function": {
+      "description": "Play specific tracks from a given artist for a specific time duration. Note that the provided function is in Python 3 syntax.",
+      "name": "spotify_play",
+      "parameters": {
+       "properties": {
+        "artist": {
+         "description": "The artist whose songs you want to play.",
+         "type": "string"
+        },
+        "duration": {
+         "description": "The duration for which the songs should be played, in minutes.",
+         "type": "integer"
+        }
+       },
+       "required": [
+        "artist",
+        "duration"
+       ],
+       "type": "object"
+      }
+     },
+     "type": "function"
+    }
+   ]
+  },
+  {
+   "bench": "bfcl",
+   "gold": {
+    "category": "parallel_multiple",
+    "function": [
+     {
+      "description": "Find the sum of all multiples of specified numbers within a specified range. Note that the provided function is in Python 3 syntax.",
+      "name": "math_toolkit.sum_of_multiples",
+      "parameters": {
+       "properties": {
+        "lower_limit": {
+         "description": "The start of the range (inclusive).",
+         "type": "integer"
+        },
+        "multiples": {
+         "description": "The numbers to find multiples of.",
+         "items": {
+          "type": "integer"
+         },
+         "type": "array"
+        },
+        "upper_limit": {
+         "description": "The end of the range (inclusive).",
+         "type": "integer"
+        }
+       },
+       "required": [
+        "lower_limit",
+        "upper_limit",
+        "multiples"
+       ],
+       "type": "dict"
+      }
+     },
+     {
+      "description": "Find the product of the first n prime numbers. Note that the provided function is in Python 3 syntax.",
+      "name": "math_toolkit.product_of_primes",
+      "parameters": {
+       "properties": {
+        "count": {
+         "description": "The number of prime numbers to multiply together.",
+         "type": "integer"
+        }
+       },
+       "required": [
+        "count"
+       ],
+       "type": "dict"
+      }
+     }
+    ],
+    "ground_truth": [
+     {
+      "math_toolkit.sum_of_multiples": {
+       "lower_limit": [
+        1
+       ],
+       "multiples": [
+        [
+         3,
+         5
+        ]
+       ],
+       "upper_limit": [
+        1000
+       ]
+      }
+     },
+     {
+      "math_toolkit.product_of_primes": {
+       "count": [
+        5
+       ]
+      }
+     }
+    ]
+   },
+   "group": "parallel_multiple",
+   "id": "bfcl-parallel_multiple_0",
+   "messages": [
+    {
+     "content": "Find the sum of all the multiples of 3 and 5 between 1 and 1000. Also find the product of the first five prime numbers.",
+     "role": "user"
+    }
+   ],
+   "tools": [
+    {
+     "function": {
+      "description": "Find the sum of all multiples of specified numbers within a specified range. Note that the provided function is in Python 3 syntax.",
+      "name": "math_toolkit_sum_of_multiples",
+      "parameters": {
+       "properties": {
+        "lower_limit": {
+         "description": "The start of the range (inclusive).",
+         "type": "integer"
+        },
+        "multiples": {
+         "description": "The numbers to find multiples of.",
+         "items": {
+          "type": "integer"
+         },
+         "type": "array"
+        },
+        "upper_limit": {
+         "description": "The end of the range (inclusive).",
+         "type": "integer"
+        }
+       },
+       "required": [
+        "lower_limit",
+        "upper_limit",
+        "multiples"
+       ],
+       "type": "object"
+      }
+     },
+     "type": "function"
+    },
+    {
+     "function": {
+      "description": "Find the product of the first n prime numbers. Note that the provided function is in Python 3 syntax.",
+      "name": "math_toolkit_product_of_primes",
+      "parameters": {
+       "properties": {
+        "count": {
+         "description": "The number of prime numbers to multiply together.",
+         "type": "integer"
+        }
+       },
+       "required": [
+        "count"
+       ],
+       "type": "object"
+      }
+     },
+     "type": "function"
+    }
+   ]
+  },
+  {
+   "bench": "bfcl",
+   "gold": {
+    "category": "irrelevance",
+    "function": [
+     {
+      "description": "Calculate body mass index given weight and height. Note that the provided function is in Python 3 syntax.",
+      "name": "determine_body_mass_index",
+      "parameters": {
+       "properties": {
+        "height": {
+         "description": "Height of the individual in meters.",
+         "type": "float"
+        },
+        "weight": {
+         "description": "Weight of the individual in kilograms.",
+         "type": "float"
+        }
+       },
+       "required": [
+        "weight",
+        "height"
+       ],
+       "type": "dict"
+      }
+     }
+    ],
+    "ground_truth": null
+   },
+   "group": "irrelevance",
+   "id": "bfcl-irrelevance_0",
+   "messages": [
+    {
+     "content": "Calculate the area of a triangle given the base is 10 meters and height is 5 meters.",
+     "role": "user"
+    }
+   ],
+   "tools": [
+    {
+     "function": {
+      "description": "Calculate body mass index given weight and height. Note that the provided function is in Python 3 syntax.",
+      "name": "determine_body_mass_index",
+      "parameters": {
+       "properties": {
+        "height": {
+         "description": "Height of the individual in meters. This is a float type value.",
+         "format": "float",
+         "type": "number"
+        },
+        "weight": {
+         "description": "Weight of the individual in kilograms. This is a float type value.",
+         "format": "float",
+         "type": "number"
+        }
+       },
+       "required": [
+        "weight",
+        "height"
+       ],
+       "type": "object"
+      }
+     },
+     "type": "function"
+    }
+   ]
+  }
+ ]
+}

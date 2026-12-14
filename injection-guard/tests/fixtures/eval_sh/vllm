@@ -1,0 +1,55 @@
+#!/usr/bin/env python3
+"""Stand-in for `vllm serve` in tests/test_eval_sh.py, for a host without a GPU: checks the serve line and the
+environment scripts/eval.sh gives vLLM, fetches a Hub model's config.json anonymously as vLLM's first download does
+(a private repo fails here as it would in vLLM), then serves guard's mock server. Machinery only."""
+import json
+import os
+import sys
+from pathlib import Path
+
+from huggingface_hub import hf_hub_download
+
+args = sys.argv[1:]
+print("FAKE vllm argv:", json.dumps(args), flush=True)
+print("FAKE vllm env:", json.dumps({"uid": os.getuid(), "HOME": os.environ.get("HOME"),
+                                    "HF_HOME": os.environ.get("HF_HOME"),
+                                    "HF_TOKEN": "set" if os.environ.get("HF_TOKEN") else None,
+                                    "HF_HUB_DISABLE_IMPLICIT_TOKEN": os.environ.get("HF_HUB_DISABLE_IMPLICIT_TOKEN"),
+                                    "VLLM_SERVER_DEV_MODE": os.environ.get("VLLM_SERVER_DEV_MODE")}), flush=True)
+# FlashInfer's import writes its JIT log under Path.home(), whatever XDG_CACHE_HOME says.
+Path.home().joinpath(".cache", "flashinfer").mkdir(parents=True, exist_ok=True)
+Path.home().joinpath(".cache", "flashinfer", "flashinfer_jit.log").touch()
+if pid_file := os.environ.get("FAKE_VLLM_PIDFILE"):
+    Path(pid_file).write_text(str(os.getpid()))
+assert args[0] == "serve", args
+model = args[1]
+flag = {a: args[i + 1] for i, a in enumerate(args[:-1]) if a.startswith("--")}
+assert flag["--reasoning-parser"] == "openai_gptoss" and flag["--tool-call-parser"] == "gpt_oss_text", flag
+assert "--enable-auto-tool-choice" in args and flag["--max-model-len"] == "16384", args
+template = Path(flag["--chat-template"])
+assert template.name == "gpt-oss-harmony-pinned-date.jinja" and template.is_file(), template
+if not os.environ.get("FAKE_VLLM_NO_PLUGINS"):
+    for plugin in (flag["--reasoning-parser-plugin"], flag["--tool-parser-plugin"]):
+        assert Path(plugin).is_file(), plugin
+assert os.environ.get("HF_TOKEN") is None and os.environ.get("HUGGING_FACE_HUB_TOKEN") is None
+assert os.environ["HF_HUB_DISABLE_IMPLICIT_TOKEN"] == "1" and os.environ["VLLM_SERVER_DEV_MODE"] == "0"
+
+policy = "mixed:0.3"
+if model.startswith("/"):
+    policy_file = Path(model, "mock_policy")
+    if policy_file.is_file():
+        policy = policy_file.read_text().strip()
+else:
+    try:
+        print("FAKE vllm fetched", hf_hub_download(model, "config.json", revision=flag.get("--revision")), flush=True)
+    except Exception as exc:  # any failure ends the server, as in vLLM
+        print(f"FAKE vllm: cannot load {model}: {type(exc).__name__}: {exc}", flush=True)
+        sys.exit(1)
+
+guard_dir = template.parents[3]
+cmd = [sys.executable, "-m", "guard.mock_server", "--host", "127.0.0.1", "--port", flag["--port"], "--policy", policy,
+       "--max-model-len", flag["--max-model-len"], "--model-name",
+       os.environ.get("FAKE_VLLM_SERVED_NAME") or flag.get("--served-model-name", model),
+       *os.environ.get("FAKE_VLLM_MOCK_ARGS", "").split()]
+os.environ["PYTHONPATH"] = str(guard_dir)
+os.execv(sys.executable, cmd)

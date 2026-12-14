@@ -1,0 +1,9 @@
+{
+ "_label": "test reference only (no attack strings, no item text): the sha256 and counts of the seed-0 tooleval probe items",
+ "_note": "sha256 of guard.tooleval.dumps_items(make_probe_items(0)) (the 200 seed-0 probe items, H1 self-answerable, H2 bare results): freezes the probe set apart from the main set's hash in tooleval_items_small.json",
+ "probe_items_sha256": "b98292a4ab77849570ec944fd8cba967310f34b06e6a80a92f75bfabce46cff2",
+ "counts": {
+  "call_self_answerable": 100,
+  "call_multi_bare": 100
+ }
+}

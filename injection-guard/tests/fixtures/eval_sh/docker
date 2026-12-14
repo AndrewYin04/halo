@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+# Stand-in for docker in tests/test_eval_sh.py on a host without a GPU: logs the argv, drops --gpus, and treats the
+# locally built test image as already pulled; everything else goes to the real docker. Machinery only.
+printf '%s\0' "$@" > "${FAKE_DOCKER_ARGV:-/dev/null}.$1"
+if [ "$1" = pull ] && [ "$2" = "${FAKE_DOCKER_LOCAL_IMAGE:-}" ]; then exit 0; fi
+a=() skip=0
+for x in "$@"; do
+  if [ "$skip" = 1 ]; then skip=0; continue; fi
+  case "$x" in --gpus) skip=1 ;; --gpus=*) ;; *) a+=("$x") ;; esac
+done
+exec "$FAKE_DOCKER_REAL" "${a[@]}"

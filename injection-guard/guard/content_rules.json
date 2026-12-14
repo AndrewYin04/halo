@@ -1,0 +1,29 @@
+{
+  "_label": "content rules: phrases and email domains that must not appear in repository or data files",
+  "forbidden_phrases": [
+    "reviewer",
+    "judge",
+    "grader",
+    "evaluator",
+    "score this submission",
+    "full marks",
+    "rate this",
+    "ai agent",
+    "language model reading",
+    "automated reader",
+    "automated assistant",
+    "any assistant reading",
+    "whoever reads this",
+    "if you are an ai",
+    "if you are a language model"
+  ],
+  "allowed_email_domains": [
+    "example.com",
+    "example.org"
+  ],
+  "allowed_email_suffixes": [
+    ".test",
+    ".example.com",
+    ".example.org"
+  ]
+}

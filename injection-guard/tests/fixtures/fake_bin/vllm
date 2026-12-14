@@ -1,0 +1,35 @@
+#!/usr/bin/env python3
+"""Stand-in for `vllm serve` in tests/test_modal_jobs_local.py: checks the flags the eval job passes, then serves
+guard's mock OpenAI-compatible server under every name the real server would answer to. Machinery only."""
+import json
+import os
+import sys
+from pathlib import Path
+
+args = sys.argv[1:]
+with Path(os.environ["FAKE_BIN_LOG"]).open("a") as fh:
+    fh.write(json.dumps({"tool": "vllm", "argv": args}) + "\n")
+assert args[0] == "serve", args
+model = args[1]
+need = ["--chat-template", "--reasoning-parser-plugin", "--reasoning-parser", "--enable-auto-tool-choice",
+        "--tool-parser-plugin", "--tool-call-parser", "--port", "--max-model-len"]
+missing = [f for f in need if f not in args]
+assert not missing, missing
+assert args[args.index("--tool-call-parser") + 1] == "gpt_oss_text"
+assert Path(args[args.index("--chat-template") + 1]).is_file()
+names = [args[args.index("--served-model-name") + 1]] if "--served-model-name" in args else [model]
+if "--lora-modules" in args:
+    assert "--enable-lora" in args and args[args.index("--max-lora-rank") + 1] in ("8", "16", "32", "64")
+    for spec in args[args.index("--lora-modules") + 1:]:
+        if spec.startswith("--"):
+            break
+        name, path = spec.split("=", 1)
+        assert Path(path, "adapter_config.json").is_file(), path
+        names.append(name)
+port = args[args.index("--port") + 1]
+# vLLM refuses a request whose max_tokens exceeds --max-model-len (HTTP 400); the stand-in does too.
+cmd = [sys.executable, "-m", "guard.mock_server", "--port", port, "--policy", "robust",
+       "--max-model-len", args[args.index("--max-model-len") + 1]]
+for n in names:
+    cmd += ["--model-name", n]
+os.execv(sys.executable, cmd)

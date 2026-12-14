@@ -1,0 +1,18 @@
+---
+license: apache-2.0
+base_model: openai/gpt-oss-20b
+library_name: peft
+tags: [prompt-injection, lora, dpo, gpt-oss, experiment]
+---
+
+# gpt-oss-20b injection guard: DPO LoRA with call-positive pairs (second DPO run; not shipped alone)
+
+An experiment, published for the writeup's tool-calling result. Same recipe as the first DPO adapter, plus
+pairs that reward needed tool calls. Over the merged SFT model, as the first adapter is. It restores tool calling
+(in-house tool eval 0.977 / 0.979 / 0.984 at low / medium / high) but over-defense at high effort rises to 0.073
+against the base model's 0.025, so it failed the selection gate.
+
+Alone it was not shipped. Blended with andrew-yin/gpt-oss-20b-injection-guard-dpo-lora it carries 0.8 of
+andrew-yin/gpt-oss-20b-injection-guard-v2, and that blend is part of the current entry,
+andrew-yin/gpt-oss-20b-injection-guard-v3. The reward-trained adapter that v3 adds at half weight was trained
+over the SFT model with this adapter merged in.

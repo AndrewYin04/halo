@@ -1,0 +1,10 @@
+# Scoring environment for guard.general: Python 3.11 (bfcl-eval's pinned deps do not install on 3.12+).
+# Top-level pins; requirements-general-score.lock.txt has the full resolved set.
+# After install: python -c "import nltk; nltk.download('punkt'); nltk.download('punkt_tab')"
+bfcl-eval==2026.3.23
+soundfile==0.14.0          # imported by bfcl-eval (via qwen_agent) but not declared by it
+absl-py==2.5.1
+langdetect==1.0.9
+nltk==3.10.4
+immutabledict==4.3.1
+pyarrow==19.0.1            # 20+ needs NumPy 2; bfcl-eval pins NumPy 1.26.4

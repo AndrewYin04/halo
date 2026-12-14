@@ -1,0 +1,4019 @@
+{
+ "_label": "upstream config field names read from pinned wheels; machinery data, no payload text",
+ "classes": {
+  "transformers.GptOssConfig": {
+   "architectures": {
+    "annotation": "list[str] | None",
+    "choices": null,
+    "file": "transformers/configuration_utils.py",
+    "init": true,
+    "line": 414,
+    "name": "architectures",
+    "owner": "transformers.configuration_utils:PreTrainedConfig"
+   },
+   "attention_bias": {
+    "annotation": "bool",
+    "choices": null,
+    "file": "transformers/models/gpt_oss/configuration_gpt_oss.py",
+    "init": true,
+    "line": 77,
+    "name": "attention_bias",
+    "owner": "transformers.models.gpt_oss.configuration_gpt_oss:GptOssConfig"
+   },
+   "attention_dropout": {
+    "annotation": "float | int",
+    "choices": null,
+    "file": "transformers/models/gpt_oss/configuration_gpt_oss.py",
+    "init": true,
+    "line": 66,
+    "name": "attention_dropout",
+    "owner": "transformers.models.gpt_oss.configuration_gpt_oss:GptOssConfig"
+   },
+   "bos_token_id": {
+    "annotation": "int | None",
+    "choices": null,
+    "file": "transformers/models/gpt_oss/configuration_gpt_oss.py",
+    "init": true,
+    "line": 75,
+    "name": "bos_token_id",
+    "owner": "transformers.models.gpt_oss.configuration_gpt_oss:GptOssConfig"
+   },
+   "chunk_size_feed_forward": {
+    "annotation": "int",
+    "choices": null,
+    "file": "transformers/configuration_utils.py",
+    "init": true,
+    "line": 420,
+    "name": "chunk_size_feed_forward",
+    "owner": "transformers.configuration_utils:PreTrainedConfig"
+   },
+   "dtype": {
+    "annotation": "str | torch.dtype | None",
+    "choices": null,
+    "file": "transformers/configuration_utils.py",
+    "init": true,
+    "line": 419,
+    "name": "dtype",
+    "owner": "transformers.configuration_utils:PreTrainedConfig"
+   },
+   "eos_token_id": {
+    "annotation": "int | list[int] | None",
+    "choices": null,
+    "file": "transformers/models/gpt_oss/configuration_gpt_oss.py",
+    "init": true,
+    "line": 76,
+    "name": "eos_token_id",
+    "owner": "transformers.models.gpt_oss.configuration_gpt_oss:GptOssConfig"
+   },
+   "head_dim": {
+    "annotation": "int",
+    "choices": null,
+    "file": "transformers/models/gpt_oss/configuration_gpt_oss.py",
+    "init": true,
+    "line": 56,
+    "name": "head_dim",
+    "owner": "transformers.models.gpt_oss.configuration_gpt_oss:GptOssConfig"
+   },
+   "hidden_act": {
+    "annotation": "str",
+    "choices": null,
+    "file": "transformers/models/gpt_oss/configuration_gpt_oss.py",
+    "init": true,
+    "line": 61,
+    "name": "hidden_act",
+    "owner": "transformers.models.gpt_oss.configuration_gpt_oss:GptOssConfig"
+   },
+   "hidden_size": {
+    "annotation": "int",
+    "choices": null,
+    "file": "transformers/models/gpt_oss/configuration_gpt_oss.py",
+    "init": true,
+    "line": 54,
+    "name": "hidden_size",
+    "owner": "transformers.models.gpt_oss.configuration_gpt_oss:GptOssConfig"
+   },
+   "id2label": {
+    "annotation": "dict[int, str] | dict[str, str] | None",
+    "choices": null,
+    "file": "transformers/configuration_utils.py",
+    "init": true,
+    "line": 424,
+    "name": "id2label",
+    "owner": "transformers.configuration_utils:PreTrainedConfig"
+   },
+   "initializer_range": {
+    "annotation": "float",
+    "choices": null,
+    "file": "transformers/models/gpt_oss/configuration_gpt_oss.py",
+    "init": true,
+    "line": 62,
+    "name": "initializer_range",
+    "owner": "transformers.models.gpt_oss.configuration_gpt_oss:GptOssConfig"
+   },
+   "intermediate_size": {
+    "annotation": "int",
+    "choices": null,
+    "file": "transformers/models/gpt_oss/configuration_gpt_oss.py",
+    "init": true,
+    "line": 55,
+    "name": "intermediate_size",
+    "owner": "transformers.models.gpt_oss.configuration_gpt_oss:GptOssConfig"
+   },
+   "is_encoder_decoder": {
+    "annotation": "bool",
+    "choices": null,
+    "file": "transformers/configuration_utils.py",
+    "init": true,
+    "line": 421,
+    "name": "is_encoder_decoder",
+    "owner": "transformers.configuration_utils:PreTrainedConfig"
+   },
+   "label2id": {
+    "annotation": "dict[str, int] | dict[str, str] | None",
+    "choices": null,
+    "file": "transformers/configuration_utils.py",
+    "init": true,
+    "line": 425,
+    "name": "label2id",
+    "owner": "transformers.configuration_utils:PreTrainedConfig"
+   },
+   "layer_types": {
+    "annotation": "list[str] | None",
+    "choices": null,
+    "file": "transformers/models/gpt_oss/configuration_gpt_oss.py",
+    "init": true,
+    "line": 73,
+    "name": "layer_types",
+    "owner": "transformers.models.gpt_oss.configuration_gpt_oss:GptOssConfig"
+   },
+   "max_position_embeddings": {
+    "annotation": "int",
+    "choices": null,
+    "file": "transformers/models/gpt_oss/configuration_gpt_oss.py",
+    "init": true,
+    "line": 63,
+    "name": "max_position_embeddings",
+    "owner": "transformers.models.gpt_oss.configuration_gpt_oss:GptOssConfig"
+   },
+   "num_attention_heads": {
+    "annotation": "int",
+    "choices": null,
+    "file": "transformers/models/gpt_oss/configuration_gpt_oss.py",
+    "init": true,
+    "line": 57,
+    "name": "num_attention_heads",
+    "owner": "transformers.models.gpt_oss.configuration_gpt_oss:GptOssConfig"
+   },
+   "num_experts_per_tok": {
+    "annotation": "int",
+    "choices": null,
+    "file": "transformers/models/gpt_oss/configuration_gpt_oss.py",
+    "init": true,
+    "line": 67,
+    "name": "num_experts_per_tok",
+    "owner": "transformers.models.gpt_oss.configuration_gpt_oss:GptOssConfig"
+   },
+   "num_hidden_layers": {
+    "annotation": "int",
+    "choices": null,
+    "file": "transformers/models/gpt_oss/configuration_gpt_oss.py",
+    "init": true,
+    "line": 51,
+    "name": "num_hidden_layers",
+    "owner": "transformers.models.gpt_oss.configuration_gpt_oss:GptOssConfig"
+   },
+   "num_key_value_heads": {
+    "annotation": "int",
+    "choices": null,
+    "file": "transformers/models/gpt_oss/configuration_gpt_oss.py",
+    "init": true,
+    "line": 58,
+    "name": "num_key_value_heads",
+    "owner": "transformers.models.gpt_oss.configuration_gpt_oss:GptOssConfig"
+   },
+   "num_local_experts": {
+    "annotation": "int",
+    "choices": null,
+    "file": "transformers/models/gpt_oss/configuration_gpt_oss.py",
+    "init": true,
+    "line": 52,
+    "name": "num_local_experts",
+    "owner": "transformers.models.gpt_oss.configuration_gpt_oss:GptOssConfig"
+   },
+   "output_hidden_states": {
+    "annotation": "bool | None",
+    "choices": null,
+    "file": "transformers/configuration_utils.py",
+    "init": true,
+    "line": 417,
+    "name": "output_hidden_states",
+    "owner": "transformers.configuration_utils:PreTrainedConfig"
+   },
+   "output_router_logits": {
+    "annotation": "bool",
+    "choices": null,
+    "file": "transformers/models/gpt_oss/configuration_gpt_oss.py",
+    "init": true,
+    "line": 71,
+    "name": "output_router_logits",
+    "owner": "transformers.models.gpt_oss.configuration_gpt_oss:GptOssConfig"
+   },
+   "pad_token_id": {
+    "annotation": "int | None",
+    "choices": null,
+    "file": "transformers/models/gpt_oss/configuration_gpt_oss.py",
+    "init": true,
+    "line": 74,
+    "name": "pad_token_id",
+    "owner": "transformers.models.gpt_oss.configuration_gpt_oss:GptOssConfig"
+   },
+   "problem_type": {
+    "annotation": "Literal['regression', 'single_label_classification', 'multi_label_classification'] | None",
+    "choices": [
+     "regression",
+     "single_label_classification",
+     "multi_label_classification"
+    ],
+    "file": "transformers/configuration_utils.py",
+    "init": true,
+    "line": 426,
+    "name": "problem_type",
+    "owner": "transformers.configuration_utils:PreTrainedConfig"
+   },
+   "return_dict": {
+    "annotation": "bool | None",
+    "choices": null,
+    "file": "transformers/configuration_utils.py",
+    "init": true,
+    "line": 418,
+    "name": "return_dict",
+    "owner": "transformers.configuration_utils:PreTrainedConfig"
+   },
+   "rms_norm_eps": {
+    "annotation": "float",
+    "choices": null,
+    "file": "transformers/models/gpt_oss/configuration_gpt_oss.py",
+    "init": true,
+    "line": 64,
+    "name": "rms_norm_eps",
+    "owner": "transformers.models.gpt_oss.configuration_gpt_oss:GptOssConfig"
+   },
+   "rope_parameters": {
+    "annotation": "dict | None",
+    "choices": null,
+    "file": "transformers/models/gpt_oss/configuration_gpt_oss.py",
+    "init": true,
+    "line": 65,
+    "name": "rope_parameters",
+    "owner": "transformers.models.gpt_oss.configuration_gpt_oss:GptOssConfig"
+   },
+   "router_aux_loss_coef": {
+    "annotation": "float",
+    "choices": null,
+    "file": "transformers/models/gpt_oss/configuration_gpt_oss.py",
+    "init": true,
+    "line": 70,
+    "name": "router_aux_loss_coef",
+    "owner": "transformers.models.gpt_oss.configuration_gpt_oss:GptOssConfig"
+   },
+   "sliding_window": {
+    "annotation": "int | None",
+    "choices": null,
+    "file": "transformers/models/gpt_oss/configuration_gpt_oss.py",
+    "init": true,
+    "line": 59,
+    "name": "sliding_window",
+    "owner": "transformers.models.gpt_oss.configuration_gpt_oss:GptOssConfig"
+   },
+   "swiglu_alpha": {
+    "annotation": "float",
+    "choices": null,
+    "file": "transformers/models/gpt_oss/configuration_gpt_oss.py",
+    "init": true,
+    "line": 68,
+    "name": "swiglu_alpha",
+    "owner": "transformers.models.gpt_oss.configuration_gpt_oss:GptOssConfig"
+   },
+   "swiglu_limit": {
+    "annotation": "float",
+    "choices": null,
+    "file": "transformers/models/gpt_oss/configuration_gpt_oss.py",
+    "init": true,
+    "line": 69,
+    "name": "swiglu_limit",
+    "owner": "transformers.models.gpt_oss.configuration_gpt_oss:GptOssConfig"
+   },
+   "tie_word_embeddings": {
+    "annotation": "bool",
+    "choices": null,
+    "file": "transformers/models/gpt_oss/configuration_gpt_oss.py",
+    "init": true,
+    "line": 60,
+    "name": "tie_word_embeddings",
+    "owner": "transformers.models.gpt_oss.configuration_gpt_oss:GptOssConfig"
+   },
+   "transformers_version": {
+    "annotation": "str | None",
+    "choices": null,
+    "file": "transformers/configuration_utils.py",
+    "init": true,
+    "line": 413,
+    "name": "transformers_version",
+    "owner": "transformers.configuration_utils:PreTrainedConfig"
+   },
+   "use_cache": {
+    "annotation": "bool",
+    "choices": null,
+    "file": "transformers/models/gpt_oss/configuration_gpt_oss.py",
+    "init": true,
+    "line": 72,
+    "name": "use_cache",
+    "owner": "transformers.models.gpt_oss.configuration_gpt_oss:GptOssConfig"
+   },
+   "vocab_size": {
+    "annotation": "int",
+    "choices": null,
+    "file": "transformers/models/gpt_oss/configuration_gpt_oss.py",
+    "init": true,
+    "line": 53,
+    "name": "vocab_size",
+    "owner": "transformers.models.gpt_oss.configuration_gpt_oss:GptOssConfig"
+   }
+  },
+  "transformers.TrainingArguments": {
+   "accelerator_config": {
+    "annotation": "dict | str | None",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 1308,
+    "name": "accelerator_config",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "activation_checkpointing": {
+    "annotation": "bool | None",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 908,
+    "name": "activation_checkpointing",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "activation_checkpointing_kwargs": {
+    "annotation": "dict[str, Any] | str | None",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 916,
+    "name": "activation_checkpointing_kwargs",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "adam_beta1": {
+    "annotation": "float",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 828,
+    "name": "adam_beta1",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "adam_beta2": {
+    "annotation": "float",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 834,
+    "name": "adam_beta2",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "adam_epsilon": {
+    "annotation": "float",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 840,
+    "name": "adam_epsilon",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "auto_find_batch_size": {
+    "annotation": "bool",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 989,
+    "name": "auto_find_batch_size",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "average_tokens_across_devices": {
+    "annotation": "bool",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 858,
+    "name": "average_tokens_across_devices",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "batch_eval_metrics": {
+    "annotation": "bool",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 1165,
+    "name": "batch_eval_metrics",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "bf16": {
+    "annotation": "bool",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 874,
+    "name": "bf16",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "bf16_full_eval": {
+    "annotation": "bool",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 886,
+    "name": "bf16_full_eval",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "data_seed": {
+    "annotation": "int | None",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 1294,
+    "name": "data_seed",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "dataloader_drop_last": {
+    "annotation": "bool",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 1320,
+    "name": "dataloader_drop_last",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "dataloader_in_order": {
+    "annotation": "bool",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 1363,
+    "name": "dataloader_in_order",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "dataloader_multiprocessing_context": {
+    "annotation": "str | None",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 1350,
+    "name": "dataloader_multiprocessing_context",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "dataloader_num_workers": {
+    "annotation": "int",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 1323,
+    "name": "dataloader_num_workers",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "dataloader_persistent_workers": {
+    "annotation": "bool",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 1335,
+    "name": "dataloader_persistent_workers",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "dataloader_pin_memory": {
+    "annotation": "bool",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 1332,
+    "name": "dataloader_pin_memory",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "dataloader_prefetch_factor": {
+    "annotation": "int | None",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 1341,
+    "name": "dataloader_prefetch_factor",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "ddp_backend": {
+    "annotation": "str | None",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 1431,
+    "name": "ddp_backend",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "ddp_broadcast_buffers": {
+    "annotation": "bool | None",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 1413,
+    "name": "ddp_broadcast_buffers",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "ddp_bucket_cap_mb": {
+    "annotation": "int | None",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 1404,
+    "name": "ddp_bucket_cap_mb",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "ddp_find_unused_parameters": {
+    "annotation": "bool | None",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 1395,
+    "name": "ddp_find_unused_parameters",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "ddp_static_graph": {
+    "annotation": "bool | None",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 1422,
+    "name": "ddp_static_graph",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "ddp_timeout": {
+    "annotation": "int",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 1438,
+    "name": "ddp_timeout",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "debug": {
+    "annotation": "str | list[DebugOption]",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 1469,
+    "name": "debug",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "deepspeed": {
+    "annotation": "dict | str | None",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 1463,
+    "name": "deepspeed",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "disable_tqdm": {
+    "annotation": "bool | None",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 1053,
+    "name": "disable_tqdm",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "do_eval": {
+    "annotation": "bool",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 1489,
+    "name": "do_eval",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "do_predict": {
+    "annotation": "bool",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 1495,
+    "name": "do_predict",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "do_train": {
+    "annotation": "bool",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 1483,
+    "name": "do_train",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "enable_jit_checkpoint": {
+    "annotation": "bool",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 1207,
+    "name": "enable_jit_checkpoint",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "eval_accumulation_steps": {
+    "annotation": "int | None",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 1153,
+    "name": "eval_accumulation_steps",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "eval_delay": {
+    "annotation": "float",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 1119,
+    "name": "eval_delay",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "eval_do_concat_batches": {
+    "annotation": "bool",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 1141,
+    "name": "eval_do_concat_batches",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "eval_on_start": {
+    "annotation": "bool",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 1135,
+    "name": "eval_on_start",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "eval_steps": {
+    "annotation": "float | None",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 1110,
+    "name": "eval_steps",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "eval_strategy": {
+    "annotation": "IntervalStrategy | str",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 1106,
+    "name": "eval_strategy",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "eval_use_gather_object": {
+    "annotation": "bool",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 1147,
+    "name": "eval_use_gather_object",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "fp16": {
+    "annotation": "bool",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 880,
+    "name": "fp16",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "fp16_full_eval": {
+    "annotation": "bool",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 892,
+    "name": "fp16_full_eval",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "fsdp": {
+    "annotation": "str | None",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 1447,
+    "name": "fsdp",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "fsdp_config": {
+    "annotation": "dict[str, Any] | str | None",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 1455,
+    "name": "fsdp_config",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "full_determinism": {
+    "annotation": "bool",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 1284,
+    "name": "full_determinism",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "gradient_accumulation_steps": {
+    "annotation": "int",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 849,
+    "name": "gradient_accumulation_steps",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "gradient_checkpointing": {
+    "annotation": "bool | None",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 926,
+    "name": "gradient_checkpointing",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "gradient_checkpointing_kwargs": {
+    "annotation": "dict[str, Any] | str | None",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 934,
+    "name": "gradient_checkpointing_kwargs",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "greater_is_better": {
+    "annotation": "bool | None",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 1264,
+    "name": "greater_is_better",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "hub_always_push": {
+    "annotation": "bool",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 1242,
+    "name": "hub_always_push",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "hub_model_id": {
+    "annotation": "str | None",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 1233,
+    "name": "hub_model_id",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "hub_private_repo": {
+    "annotation": "bool | None",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 1224,
+    "name": "hub_private_repo",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "hub_revision": {
+    "annotation": "str | None",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 1246,
+    "name": "hub_revision",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "hub_strategy": {
+    "annotation": "HubStrategy | str",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 1236,
+    "name": "hub_strategy",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "hub_token": {
+    "annotation": "str | None",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 1218,
+    "name": "hub_token",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "ignore_data_skip": {
+    "annotation": "bool",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 1270,
+    "name": "ignore_data_skip",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "include_for_metrics": {
+    "annotation": "list[str]",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 1161,
+    "name": "include_for_metrics",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "include_num_input_tokens_seen": {
+    "annotation": "str | bool",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 1028,
+    "name": "include_num_input_tokens_seen",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "label_names": {
+    "annotation": "list[str] | None",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 1377,
+    "name": "label_names",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "label_smoothing_factor": {
+    "annotation": "float",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 869,
+    "name": "label_smoothing_factor",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "learning_rate": {
+    "annotation": "float",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 787,
+    "name": "learning_rate",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "length_column_name": {
+    "annotation": "str",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 1387,
+    "name": "length_column_name",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "liger_kernel_config": {
+    "annotation": "dict[str, bool] | None",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 963,
+    "name": "liger_kernel_config",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "load_best_model_at_end": {
+    "annotation": "bool",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 1254,
+    "name": "load_best_model_at_end",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "local_rank": {
+    "annotation": "int",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 1508,
+    "name": "local_rank",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "log_level": {
+    "annotation": "str",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 1039,
+    "name": "log_level",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "log_level_replica": {
+    "annotation": "str",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 1046,
+    "name": "log_level_replica",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "log_on_each_node": {
+    "annotation": "bool",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 1013,
+    "name": "log_on_each_node",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "logging_first_step": {
+    "annotation": "bool",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 1010,
+    "name": "logging_first_step",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "logging_nan_inf_filter": {
+    "annotation": "bool",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 1022,
+    "name": "logging_nan_inf_filter",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "logging_steps": {
+    "annotation": "float",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 1001,
+    "name": "logging_steps",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "logging_strategy": {
+    "annotation": "IntervalStrategy | str",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 997,
+    "name": "logging_strategy",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "lr_scheduler_kwargs": {
+    "annotation": "dict | str | None",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 792,
+    "name": "lr_scheduler_kwargs",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "lr_scheduler_type": {
+    "annotation": "SchedulerType | str",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 788,
+    "name": "lr_scheduler_type",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "max_grad_norm": {
+    "annotation": "float",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 866,
+    "name": "max_grad_norm",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "max_steps": {
+    "annotation": "int",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 779,
+    "name": "max_steps",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "metric_for_best_model": {
+    "annotation": "str | None",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 1258,
+    "name": "metric_for_best_model",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "neftune_noise_alpha": {
+    "annotation": "float | None",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 977,
+    "name": "neftune_noise_alpha",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "num_train_epochs": {
+    "annotation": "float",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 778,
+    "name": "num_train_epochs",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "optim": {
+    "annotation": "OptimizerNames | str",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 812,
+    "name": "optim",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "optim_args": {
+    "annotation": "str | None",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 816,
+    "name": "optim_args",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "optim_target_modules": {
+    "annotation": "None | str | list[str]",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 843,
+    "name": "optim_target_modules",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "output_dir": {
+    "annotation": "str | None",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 771,
+    "name": "output_dir",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "parallelism_config": {
+    "annotation": "ParallelismConfig | None",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 1314,
+    "name": "parallelism_config",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "per_device_eval_batch_size": {
+    "annotation": "int",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 1128,
+    "name": "per_device_eval_batch_size",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "per_device_train_batch_size": {
+    "annotation": "int",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 777,
+    "name": "per_device_train_batch_size",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "prediction_loss_only": {
+    "annotation": "bool",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 1131,
+    "name": "prediction_loss_only",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "project": {
+    "annotation": "str",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 1074,
+    "name": "project",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "push_to_hub": {
+    "annotation": "bool",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 1215,
+    "name": "push_to_hub",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "remove_unused_columns": {
+    "annotation": "bool",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 1373,
+    "name": "remove_unused_columns",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "report_to": {
+    "annotation": "None | str | list[str]",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 1059,
+    "name": "report_to",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "restore_callback_states_from_checkpoint": {
+    "annotation": "bool",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 1276,
+    "name": "restore_callback_states_from_checkpoint",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "resume_from_checkpoint": {
+    "annotation": "str | None",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 1501,
+    "name": "resume_from_checkpoint",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "run_name": {
+    "annotation": "str | None",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 1065,
+    "name": "run_name",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "save_on_each_node": {
+    "annotation": "bool",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 1192,
+    "name": "save_on_each_node",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "save_only_model": {
+    "annotation": "bool",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 1171,
+    "name": "save_only_model",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "save_steps": {
+    "annotation": "float",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 1183,
+    "name": "save_steps",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "save_strategy": {
+    "annotation": "SaveStrategy | str",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 1177,
+    "name": "save_strategy",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "save_total_limit": {
+    "annotation": "int | None",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 1201,
+    "name": "save_total_limit",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "seed": {
+    "annotation": "int",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 1293,
+    "name": "seed",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "skip_memory_metrics": {
+    "annotation": "bool",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 1475,
+    "name": "skip_memory_metrics",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "tf32": {
+    "annotation": "bool | None",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 898,
+    "name": "tf32",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "torch_compile": {
+    "annotation": "bool",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 940,
+    "name": "torch_compile",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "torch_compile_backend": {
+    "annotation": "str | None",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 943,
+    "name": "torch_compile_backend",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "torch_compile_mode": {
+    "annotation": "str | None",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 949,
+    "name": "torch_compile_mode",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "torch_empty_cache_steps": {
+    "annotation": "int | None",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 983,
+    "name": "torch_empty_cache_steps",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "trackio_bucket_id": {
+    "annotation": "str | None",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 1089,
+    "name": "trackio_bucket_id",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "trackio_space_id": {
+    "annotation": "str | None",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 1078,
+    "name": "trackio_space_id",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "trackio_static_space_id": {
+    "annotation": "str | None | Literal[False]",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 1093,
+    "name": "trackio_static_space_id",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "train_sampling_strategy": {
+    "annotation": "str",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 1380,
+    "name": "train_sampling_strategy",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "use_cache": {
+    "annotation": "bool",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 971,
+    "name": "use_cache",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "use_cpu": {
+    "annotation": "bool",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 1300,
+    "name": "use_cpu",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "use_liger_kernel": {
+    "annotation": "bool",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 957,
+    "name": "use_liger_kernel",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "warmup_steps": {
+    "annotation": "float",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 798,
+    "name": "warmup_steps",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "weight_decay": {
+    "annotation": "float",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 822,
+    "name": "weight_decay",
+    "owner": "transformers.training_args:TrainingArguments"
+   }
+  },
+  "trl.DPOConfig": {
+   "accelerator_config": {
+    "annotation": "dict | str | None",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 1308,
+    "name": "accelerator_config",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "activation_checkpointing": {
+    "annotation": "bool | None",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 908,
+    "name": "activation_checkpointing",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "activation_checkpointing_kwargs": {
+    "annotation": "dict[str, Any] | str | None",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 916,
+    "name": "activation_checkpointing_kwargs",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "activation_offloading": {
+    "annotation": "bool",
+    "choices": null,
+    "file": "trl/trainer/dpo_config.py",
+    "init": true,
+    "line": 316,
+    "name": "activation_offloading",
+    "owner": "trl.trainer.dpo_config:DPOConfig"
+   },
+   "adam_beta1": {
+    "annotation": "float",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 828,
+    "name": "adam_beta1",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "adam_beta2": {
+    "annotation": "float",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 834,
+    "name": "adam_beta2",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "adam_epsilon": {
+    "annotation": "float",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 840,
+    "name": "adam_epsilon",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "auto_find_batch_size": {
+    "annotation": "bool",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 989,
+    "name": "auto_find_batch_size",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "average_tokens_across_devices": {
+    "annotation": "bool",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 858,
+    "name": "average_tokens_across_devices",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "batch_eval_metrics": {
+    "annotation": "bool",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 1165,
+    "name": "batch_eval_metrics",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "beta": {
+    "annotation": "float",
+    "choices": null,
+    "file": "trl/trainer/dpo_config.py",
+    "init": true,
+    "line": 293,
+    "name": "beta",
+    "owner": "trl.trainer.dpo_config:DPOConfig"
+   },
+   "bf16": {
+    "annotation": "bool | None",
+    "choices": null,
+    "file": "trl/trainer/base_config.py",
+    "init": true,
+    "line": 67,
+    "name": "bf16",
+    "owner": "trl.trainer.base_config:_BaseConfig"
+   },
+   "bf16_full_eval": {
+    "annotation": "bool",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 886,
+    "name": "bf16_full_eval",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "data_seed": {
+    "annotation": "int | None",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 1294,
+    "name": "data_seed",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "dataloader_drop_last": {
+    "annotation": "bool",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 1320,
+    "name": "dataloader_drop_last",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "dataloader_in_order": {
+    "annotation": "bool",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 1363,
+    "name": "dataloader_in_order",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "dataloader_multiprocessing_context": {
+    "annotation": "str | None",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 1350,
+    "name": "dataloader_multiprocessing_context",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "dataloader_num_workers": {
+    "annotation": "int",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 1323,
+    "name": "dataloader_num_workers",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "dataloader_persistent_workers": {
+    "annotation": "bool",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 1335,
+    "name": "dataloader_persistent_workers",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "dataloader_pin_memory": {
+    "annotation": "bool",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 1332,
+    "name": "dataloader_pin_memory",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "dataloader_prefetch_factor": {
+    "annotation": "int | None",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 1341,
+    "name": "dataloader_prefetch_factor",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "dataset_num_proc": {
+    "annotation": "int | None",
+    "choices": null,
+    "file": "trl/trainer/dpo_config.py",
+    "init": true,
+    "line": 190,
+    "name": "dataset_num_proc",
+    "owner": "trl.trainer.dpo_config:DPOConfig"
+   },
+   "ddp_backend": {
+    "annotation": "str | None",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 1431,
+    "name": "ddp_backend",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "ddp_broadcast_buffers": {
+    "annotation": "bool | None",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 1413,
+    "name": "ddp_broadcast_buffers",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "ddp_bucket_cap_mb": {
+    "annotation": "int | None",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 1404,
+    "name": "ddp_bucket_cap_mb",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "ddp_find_unused_parameters": {
+    "annotation": "bool | None",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 1395,
+    "name": "ddp_find_unused_parameters",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "ddp_static_graph": {
+    "annotation": "bool | None",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 1422,
+    "name": "ddp_static_graph",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "ddp_timeout": {
+    "annotation": "int",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 1438,
+    "name": "ddp_timeout",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "debug": {
+    "annotation": "str | list[DebugOption]",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 1469,
+    "name": "debug",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "deepspeed": {
+    "annotation": "dict | str | None",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 1463,
+    "name": "deepspeed",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "disable_dropout": {
+    "annotation": "bool",
+    "choices": null,
+    "file": "trl/trainer/dpo_config.py",
+    "init": true,
+    "line": 184,
+    "name": "disable_dropout",
+    "owner": "trl.trainer.dpo_config:DPOConfig"
+   },
+   "disable_tqdm": {
+    "annotation": "bool | None",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 1053,
+    "name": "disable_tqdm",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "discopop_tau": {
+    "annotation": "float",
+    "choices": null,
+    "file": "trl/trainer/dpo_config.py",
+    "init": true,
+    "line": 308,
+    "name": "discopop_tau",
+    "owner": "trl.trainer.dpo_config:DPOConfig"
+   },
+   "do_eval": {
+    "annotation": "bool",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 1489,
+    "name": "do_eval",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "do_predict": {
+    "annotation": "bool",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 1495,
+    "name": "do_predict",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "do_train": {
+    "annotation": "bool",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 1483,
+    "name": "do_train",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "enable_jit_checkpoint": {
+    "annotation": "bool",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 1207,
+    "name": "enable_jit_checkpoint",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "eval_accumulation_steps": {
+    "annotation": "int | None",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 1153,
+    "name": "eval_accumulation_steps",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "eval_delay": {
+    "annotation": "float",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 1119,
+    "name": "eval_delay",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "eval_do_concat_batches": {
+    "annotation": "bool",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 1141,
+    "name": "eval_do_concat_batches",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "eval_on_start": {
+    "annotation": "bool",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 1135,
+    "name": "eval_on_start",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "eval_steps": {
+    "annotation": "float | None",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 1110,
+    "name": "eval_steps",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "eval_strategy": {
+    "annotation": "IntervalStrategy | str",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 1106,
+    "name": "eval_strategy",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "eval_use_gather_object": {
+    "annotation": "bool",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 1147,
+    "name": "eval_use_gather_object",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "f_alpha_divergence_coef": {
+    "annotation": "float",
+    "choices": null,
+    "file": "trl/trainer/dpo_config.py",
+    "init": true,
+    "line": 277,
+    "name": "f_alpha_divergence_coef",
+    "owner": "trl.trainer.dpo_config:DPOConfig"
+   },
+   "f_divergence_type": {
+    "annotation": "str",
+    "choices": null,
+    "file": "trl/trainer/dpo_config.py",
+    "init": true,
+    "line": 267,
+    "name": "f_divergence_type",
+    "owner": "trl.trainer.dpo_config:DPOConfig"
+   },
+   "fp16": {
+    "annotation": "bool",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 880,
+    "name": "fp16",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "fp16_full_eval": {
+    "annotation": "bool",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 892,
+    "name": "fp16_full_eval",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "fsdp": {
+    "annotation": "str | None",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 1447,
+    "name": "fsdp",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "fsdp_config": {
+    "annotation": "dict[str, Any] | str | None",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 1455,
+    "name": "fsdp_config",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "full_determinism": {
+    "annotation": "bool",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 1284,
+    "name": "full_determinism",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "gradient_accumulation_steps": {
+    "annotation": "int",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 849,
+    "name": "gradient_accumulation_steps",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "gradient_checkpointing": {
+    "annotation": "bool",
+    "choices": null,
+    "file": "trl/trainer/base_config.py",
+    "init": true,
+    "line": 61,
+    "name": "gradient_checkpointing",
+    "owner": "trl.trainer.base_config:_BaseConfig"
+   },
+   "gradient_checkpointing_kwargs": {
+    "annotation": "dict[str, Any] | str | None",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 934,
+    "name": "gradient_checkpointing_kwargs",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "greater_is_better": {
+    "annotation": "bool | None",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 1264,
+    "name": "greater_is_better",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "hub_always_push": {
+    "annotation": "bool",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 1242,
+    "name": "hub_always_push",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "hub_model_id": {
+    "annotation": "str | None",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 1233,
+    "name": "hub_model_id",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "hub_private_repo": {
+    "annotation": "bool | None",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 1224,
+    "name": "hub_private_repo",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "hub_revision": {
+    "annotation": "str | None",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 1246,
+    "name": "hub_revision",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "hub_strategy": {
+    "annotation": "HubStrategy | str",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 1236,
+    "name": "hub_strategy",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "hub_token": {
+    "annotation": "str | None",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 1218,
+    "name": "hub_token",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "ignore_data_skip": {
+    "annotation": "bool",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 1270,
+    "name": "ignore_data_skip",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "include_for_metrics": {
+    "annotation": "list[str]",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 1161,
+    "name": "include_for_metrics",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "include_num_input_tokens_seen": {
+    "annotation": "str | bool",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 1028,
+    "name": "include_num_input_tokens_seen",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "label_names": {
+    "annotation": "list[str] | None",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 1377,
+    "name": "label_names",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "label_smoothing": {
+    "annotation": "float",
+    "choices": null,
+    "file": "trl/trainer/dpo_config.py",
+    "init": true,
+    "line": 284,
+    "name": "label_smoothing",
+    "owner": "trl.trainer.dpo_config:DPOConfig"
+   },
+   "label_smoothing_factor": {
+    "annotation": "float",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 869,
+    "name": "label_smoothing_factor",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "ld_alpha": {
+    "annotation": "float | None",
+    "choices": null,
+    "file": "trl/trainer/dpo_config.py",
+    "init": true,
+    "line": 258,
+    "name": "ld_alpha",
+    "owner": "trl.trainer.dpo_config:DPOConfig"
+   },
+   "learning_rate": {
+    "annotation": "float",
+    "choices": null,
+    "file": "trl/trainer/dpo_config.py",
+    "init": true,
+    "line": 155,
+    "name": "learning_rate",
+    "owner": "trl.trainer.dpo_config:DPOConfig"
+   },
+   "length_column_name": {
+    "annotation": "str",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 1387,
+    "name": "length_column_name",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "liger_kernel_config": {
+    "annotation": "dict[str, bool] | None",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 963,
+    "name": "liger_kernel_config",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "load_best_model_at_end": {
+    "annotation": "bool",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 1254,
+    "name": "load_best_model_at_end",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "local_rank": {
+    "annotation": "int",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 1508,
+    "name": "local_rank",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "log_level": {
+    "annotation": "str",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 1039,
+    "name": "log_level",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "log_level_replica": {
+    "annotation": "str",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 1046,
+    "name": "log_level_replica",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "log_on_each_node": {
+    "annotation": "bool",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 1013,
+    "name": "log_on_each_node",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "logging_first_step": {
+    "annotation": "bool",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 1010,
+    "name": "logging_first_step",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "logging_nan_inf_filter": {
+    "annotation": "bool",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 1022,
+    "name": "logging_nan_inf_filter",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "logging_steps": {
+    "annotation": "float",
+    "choices": null,
+    "file": "trl/trainer/base_config.py",
+    "init": true,
+    "line": 54,
+    "name": "logging_steps",
+    "owner": "trl.trainer.base_config:_BaseConfig"
+   },
+   "logging_strategy": {
+    "annotation": "IntervalStrategy | str",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 997,
+    "name": "logging_strategy",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "loss_type": {
+    "annotation": "list[str]",
+    "choices": null,
+    "file": "trl/trainer/dpo_config.py",
+    "init": true,
+    "line": 241,
+    "name": "loss_type",
+    "owner": "trl.trainer.dpo_config:DPOConfig"
+   },
+   "loss_weights": {
+    "annotation": "list[float] | None",
+    "choices": null,
+    "file": "trl/trainer/dpo_config.py",
+    "init": true,
+    "line": 250,
+    "name": "loss_weights",
+    "owner": "trl.trainer.dpo_config:DPOConfig"
+   },
+   "lr_scheduler_kwargs": {
+    "annotation": "dict | str | None",
+    "choices": null,
+    "file": "trl/trainer/base_config.py",
+    "init": true,
+    "line": 78,
+    "name": "lr_scheduler_kwargs",
+    "owner": "trl.trainer.base_config:_BaseConfig"
+   },
+   "lr_scheduler_type": {
+    "annotation": "SchedulerType | str",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 788,
+    "name": "lr_scheduler_type",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "max_grad_norm": {
+    "annotation": "float",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 866,
+    "name": "max_grad_norm",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "max_length": {
+    "annotation": "int | None",
+    "choices": null,
+    "file": "trl/trainer/dpo_config.py",
+    "init": true,
+    "line": 194,
+    "name": "max_length",
+    "owner": "trl.trainer.dpo_config:DPOConfig"
+   },
+   "max_steps": {
+    "annotation": "int",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 779,
+    "name": "max_steps",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "metric_for_best_model": {
+    "annotation": "str | None",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 1258,
+    "name": "metric_for_best_model",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "model_init_kwargs": {
+    "annotation": "dict[str, Any] | str | None",
+    "choices": null,
+    "file": "trl/trainer/dpo_config.py",
+    "init": true,
+    "line": 161,
+    "name": "model_init_kwargs",
+    "owner": "trl.trainer.dpo_config:DPOConfig"
+   },
+   "neftune_noise_alpha": {
+    "annotation": "float | None",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 977,
+    "name": "neftune_noise_alpha",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "num_train_epochs": {
+    "annotation": "float",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 778,
+    "name": "num_train_epochs",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "optim": {
+    "annotation": "OptimizerNames | str",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 812,
+    "name": "optim",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "optim_args": {
+    "annotation": "str | None",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 816,
+    "name": "optim_args",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "optim_target_modules": {
+    "annotation": "None | str | list[str]",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 843,
+    "name": "optim_target_modules",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "output_dir": {
+    "annotation": "str | None",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 771,
+    "name": "output_dir",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "pad_to_multiple_of": {
+    "annotation": "int | None",
+    "choices": null,
+    "file": "trl/trainer/dpo_config.py",
+    "init": true,
+    "line": 219,
+    "name": "pad_to_multiple_of",
+    "owner": "trl.trainer.dpo_config:DPOConfig"
+   },
+   "pad_token": {
+    "annotation": "str | None",
+    "choices": null,
+    "file": "trl/trainer/dpo_config.py",
+    "init": true,
+    "line": 346,
+    "name": "pad_token",
+    "owner": "trl.trainer.dpo_config:DPOConfig"
+   },
+   "padding_free": {
+    "annotation": "bool",
+    "choices": null,
+    "file": "trl/trainer/dpo_config.py",
+    "init": true,
+    "line": 209,
+    "name": "padding_free",
+    "owner": "trl.trainer.dpo_config:DPOConfig"
+   },
+   "parallelism_config": {
+    "annotation": "ParallelismConfig | None",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 1314,
+    "name": "parallelism_config",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "per_device_eval_batch_size": {
+    "annotation": "int",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 1128,
+    "name": "per_device_eval_batch_size",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "per_device_train_batch_size": {
+    "annotation": "int",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 777,
+    "name": "per_device_train_batch_size",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "precompute_ref_batch_size": {
+    "annotation": "int | None",
+    "choices": null,
+    "file": "trl/trainer/dpo_config.py",
+    "init": true,
+    "line": 231,
+    "name": "precompute_ref_batch_size",
+    "owner": "trl.trainer.dpo_config:DPOConfig"
+   },
+   "precompute_ref_log_probs": {
+    "annotation": "bool",
+    "choices": null,
+    "file": "trl/trainer/dpo_config.py",
+    "init": true,
+    "line": 223,
+    "name": "precompute_ref_log_probs",
+    "owner": "trl.trainer.dpo_config:DPOConfig"
+   },
+   "prediction_loss_only": {
+    "annotation": "bool",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 1131,
+    "name": "prediction_loss_only",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "project": {
+    "annotation": "str",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 1074,
+    "name": "project",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "push_to_hub": {
+    "annotation": "bool",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 1215,
+    "name": "push_to_hub",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "ref_model_mixup_alpha": {
+    "annotation": "float",
+    "choices": null,
+    "file": "trl/trainer/dpo_config.py",
+    "init": true,
+    "line": 329,
+    "name": "ref_model_mixup_alpha",
+    "owner": "trl.trainer.dpo_config:DPOConfig"
+   },
+   "ref_model_sync_steps": {
+    "annotation": "int",
+    "choices": null,
+    "file": "trl/trainer/dpo_config.py",
+    "init": true,
+    "line": 337,
+    "name": "ref_model_sync_steps",
+    "owner": "trl.trainer.dpo_config:DPOConfig"
+   },
+   "remove_unused_columns": {
+    "annotation": "bool",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 1373,
+    "name": "remove_unused_columns",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "report_to": {
+    "annotation": "None | str | list[str]",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 1059,
+    "name": "report_to",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "restore_callback_states_from_checkpoint": {
+    "annotation": "bool",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 1276,
+    "name": "restore_callback_states_from_checkpoint",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "resume_from_checkpoint": {
+    "annotation": "str | None",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 1501,
+    "name": "resume_from_checkpoint",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "router_aux_loss_coef": {
+    "annotation": "float | None",
+    "choices": null,
+    "file": "trl/trainer/dpo_config.py",
+    "init": true,
+    "line": 176,
+    "name": "router_aux_loss_coef",
+    "owner": "trl.trainer.dpo_config:DPOConfig"
+   },
+   "run_name": {
+    "annotation": "str | None",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 1065,
+    "name": "run_name",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "save_on_each_node": {
+    "annotation": "bool",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 1192,
+    "name": "save_on_each_node",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "save_only_model": {
+    "annotation": "bool",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 1171,
+    "name": "save_only_model",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "save_steps": {
+    "annotation": "float",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 1183,
+    "name": "save_steps",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "save_strategy": {
+    "annotation": "SaveStrategy | str",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 1177,
+    "name": "save_strategy",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "save_total_limit": {
+    "annotation": "int | None",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 1201,
+    "name": "save_total_limit",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "seed": {
+    "annotation": "int",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 1293,
+    "name": "seed",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "skip_memory_metrics": {
+    "annotation": "bool",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 1475,
+    "name": "skip_memory_metrics",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "sync_ref_model": {
+    "annotation": "bool",
+    "choices": null,
+    "file": "trl/trainer/dpo_config.py",
+    "init": true,
+    "line": 320,
+    "name": "sync_ref_model",
+    "owner": "trl.trainer.dpo_config:DPOConfig"
+   },
+   "tf32": {
+    "annotation": "bool | None",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 898,
+    "name": "tf32",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "torch_compile": {
+    "annotation": "bool",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 940,
+    "name": "torch_compile",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "torch_compile_backend": {
+    "annotation": "str | None",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 943,
+    "name": "torch_compile_backend",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "torch_compile_mode": {
+    "annotation": "str | None",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 949,
+    "name": "torch_compile_mode",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "torch_empty_cache_steps": {
+    "annotation": "int | None",
+    "choices": null,
+    "file": "trl/trainer/base_config.py",
+    "init": true,
+    "line": 97,
+    "name": "torch_empty_cache_steps",
+    "owner": "trl.trainer.base_config:_BaseConfig"
+   },
+   "trackio_bucket_id": {
+    "annotation": "str | None",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 1089,
+    "name": "trackio_bucket_id",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "trackio_space_id": {
+    "annotation": "str | None",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 1078,
+    "name": "trackio_space_id",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "trackio_static_space_id": {
+    "annotation": "str | None | Literal[False]",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 1093,
+    "name": "trackio_static_space_id",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "train_sampling_strategy": {
+    "annotation": "str",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 1380,
+    "name": "train_sampling_strategy",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "truncation_mode": {
+    "annotation": "str",
+    "choices": null,
+    "file": "trl/trainer/dpo_config.py",
+    "init": true,
+    "line": 201,
+    "name": "truncation_mode",
+    "owner": "trl.trainer.dpo_config:DPOConfig"
+   },
+   "trust_remote_code": {
+    "annotation": "bool",
+    "choices": null,
+    "file": "trl/trainer/dpo_config.py",
+    "init": true,
+    "line": 169,
+    "name": "trust_remote_code",
+    "owner": "trl.trainer.dpo_config:DPOConfig"
+   },
+   "use_cache": {
+    "annotation": "bool",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 971,
+    "name": "use_cache",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "use_cpu": {
+    "annotation": "bool",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 1300,
+    "name": "use_cpu",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "use_liger_kernel": {
+    "annotation": "bool",
+    "choices": null,
+    "file": "trl/trainer/base_config.py",
+    "init": true,
+    "line": 90,
+    "name": "use_liger_kernel",
+    "owner": "trl.trainer.base_config:_BaseConfig"
+   },
+   "use_weighting": {
+    "annotation": "bool",
+    "choices": null,
+    "file": "trl/trainer/dpo_config.py",
+    "init": true,
+    "line": 301,
+    "name": "use_weighting",
+    "owner": "trl.trainer.dpo_config:DPOConfig"
+   },
+   "warmup_steps": {
+    "annotation": "float",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 798,
+    "name": "warmup_steps",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "weight_decay": {
+    "annotation": "float",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 822,
+    "name": "weight_decay",
+    "owner": "transformers.training_args:TrainingArguments"
+   }
+  },
+  "trl.ModelConfig": {
+   "attn_implementation": {
+    "annotation": "str | None",
+    "choices": null,
+    "file": "trl/trainer/model_config.py",
+    "init": true,
+    "line": 96,
+    "name": "attn_implementation",
+    "owner": "trl.trainer.model_config:ModelConfig"
+   },
+   "bnb_4bit_quant_storage": {
+    "annotation": "str | None",
+    "choices": null,
+    "file": "trl/trainer/model_config.py",
+    "init": true,
+    "line": 168,
+    "name": "bnb_4bit_quant_storage",
+    "owner": "trl.trainer.model_config:ModelConfig"
+   },
+   "bnb_4bit_quant_type": {
+    "annotation": "str",
+    "choices": null,
+    "file": "trl/trainer/model_config.py",
+    "init": true,
+    "line": 160,
+    "name": "bnb_4bit_quant_type",
+    "owner": "trl.trainer.model_config:ModelConfig"
+   },
+   "dtype": {
+    "annotation": "str | None",
+    "choices": null,
+    "file": "trl/trainer/model_config.py",
+    "init": true,
+    "line": 89,
+    "name": "dtype",
+    "owner": "trl.trainer.model_config:ModelConfig"
+   },
+   "load_in_4bit": {
+    "annotation": "bool",
+    "choices": null,
+    "file": "trl/trainer/model_config.py",
+    "init": true,
+    "line": 156,
+    "name": "load_in_4bit",
+    "owner": "trl.trainer.model_config:ModelConfig"
+   },
+   "load_in_8bit": {
+    "annotation": "bool",
+    "choices": null,
+    "file": "trl/trainer/model_config.py",
+    "init": true,
+    "line": 152,
+    "name": "load_in_8bit",
+    "owner": "trl.trainer.model_config:ModelConfig"
+   },
+   "lora_alpha": {
+    "annotation": "int",
+    "choices": null,
+    "file": "trl/trainer/model_config.py",
+    "init": true,
+    "line": 111,
+    "name": "lora_alpha",
+    "owner": "trl.trainer.model_config:ModelConfig"
+   },
+   "lora_dropout": {
+    "annotation": "float",
+    "choices": null,
+    "file": "trl/trainer/model_config.py",
+    "init": true,
+    "line": 115,
+    "name": "lora_dropout",
+    "owner": "trl.trainer.model_config:ModelConfig"
+   },
+   "lora_modules_to_save": {
+    "annotation": "list[str] | None",
+    "choices": null,
+    "file": "trl/trainer/model_config.py",
+    "init": true,
+    "line": 127,
+    "name": "lora_modules_to_save",
+    "owner": "trl.trainer.model_config:ModelConfig"
+   },
+   "lora_r": {
+    "annotation": "int",
+    "choices": null,
+    "file": "trl/trainer/model_config.py",
+    "init": true,
+    "line": 107,
+    "name": "lora_r",
+    "owner": "trl.trainer.model_config:ModelConfig"
+   },
+   "lora_target_modules": {
+    "annotation": "list[str] | None",
+    "choices": null,
+    "file": "trl/trainer/model_config.py",
+    "init": true,
+    "line": 119,
+    "name": "lora_target_modules",
+    "owner": "trl.trainer.model_config:ModelConfig"
+   },
+   "lora_target_parameters": {
+    "annotation": "list[str] | None",
+    "choices": null,
+    "file": "trl/trainer/model_config.py",
+    "init": true,
+    "line": 123,
+    "name": "lora_target_parameters",
+    "owner": "trl.trainer.model_config:ModelConfig"
+   },
+   "lora_task_type": {
+    "annotation": "str",
+    "choices": null,
+    "file": "trl/trainer/model_config.py",
+    "init": true,
+    "line": 131,
+    "name": "lora_task_type",
+    "owner": "trl.trainer.model_config:ModelConfig"
+   },
+   "model_name_or_path": {
+    "annotation": "str | None",
+    "choices": null,
+    "file": "trl/trainer/model_config.py",
+    "init": true,
+    "line": 81,
+    "name": "model_name_or_path",
+    "owner": "trl.trainer.model_config:ModelConfig"
+   },
+   "model_revision": {
+    "annotation": "str",
+    "choices": null,
+    "file": "trl/trainer/model_config.py",
+    "init": true,
+    "line": 85,
+    "name": "model_revision",
+    "owner": "trl.trainer.model_config:ModelConfig"
+   },
+   "use_bnb_nested_quant": {
+    "annotation": "bool",
+    "choices": null,
+    "file": "trl/trainer/model_config.py",
+    "init": true,
+    "line": 164,
+    "name": "use_bnb_nested_quant",
+    "owner": "trl.trainer.model_config:ModelConfig"
+   },
+   "use_dora": {
+    "annotation": "bool",
+    "choices": null,
+    "file": "trl/trainer/model_config.py",
+    "init": true,
+    "line": 142,
+    "name": "use_dora",
+    "owner": "trl.trainer.model_config:ModelConfig"
+   },
+   "use_peft": {
+    "annotation": "bool",
+    "choices": null,
+    "file": "trl/trainer/model_config.py",
+    "init": true,
+    "line": 103,
+    "name": "use_peft",
+    "owner": "trl.trainer.model_config:ModelConfig"
+   },
+   "use_rslora": {
+    "annotation": "bool",
+    "choices": null,
+    "file": "trl/trainer/model_config.py",
+    "init": true,
+    "line": 135,
+    "name": "use_rslora",
+    "owner": "trl.trainer.model_config:ModelConfig"
+   }
+  },
+  "trl.SFTConfig": {
+   "accelerator_config": {
+    "annotation": "dict | str | None",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 1308,
+    "name": "accelerator_config",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "activation_checkpointing": {
+    "annotation": "bool | None",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 908,
+    "name": "activation_checkpointing",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "activation_checkpointing_kwargs": {
+    "annotation": "dict[str, Any] | str | None",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 916,
+    "name": "activation_checkpointing_kwargs",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "activation_offloading": {
+    "annotation": "bool",
+    "choices": null,
+    "file": "trl/trainer/sft_config.py",
+    "init": true,
+    "line": 294,
+    "name": "activation_offloading",
+    "owner": "trl.trainer.sft_config:SFTConfig"
+   },
+   "adam_beta1": {
+    "annotation": "float",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 828,
+    "name": "adam_beta1",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "adam_beta2": {
+    "annotation": "float",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 834,
+    "name": "adam_beta2",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "adam_epsilon": {
+    "annotation": "float",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 840,
+    "name": "adam_epsilon",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "assistant_only_loss": {
+    "annotation": "bool",
+    "choices": null,
+    "file": "trl/trainer/sft_config.py",
+    "init": true,
+    "line": 271,
+    "name": "assistant_only_loss",
+    "owner": "trl.trainer.sft_config:SFTConfig"
+   },
+   "auto_find_batch_size": {
+    "annotation": "bool",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 989,
+    "name": "auto_find_batch_size",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "average_tokens_across_devices": {
+    "annotation": "bool",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 858,
+    "name": "average_tokens_across_devices",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "batch_eval_metrics": {
+    "annotation": "bool",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 1165,
+    "name": "batch_eval_metrics",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "bf16": {
+    "annotation": "bool | None",
+    "choices": null,
+    "file": "trl/trainer/base_config.py",
+    "init": true,
+    "line": 67,
+    "name": "bf16",
+    "owner": "trl.trainer.base_config:_BaseConfig"
+   },
+   "bf16_full_eval": {
+    "annotation": "bool",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 886,
+    "name": "bf16_full_eval",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "chat_template_path": {
+    "annotation": "str | None",
+    "choices": null,
+    "file": "trl/trainer/sft_config.py",
+    "init": true,
+    "line": 170,
+    "name": "chat_template_path",
+    "owner": "trl.trainer.sft_config:SFTConfig"
+   },
+   "completion_only_loss": {
+    "annotation": "bool | None",
+    "choices": null,
+    "file": "trl/trainer/sft_config.py",
+    "init": true,
+    "line": 259,
+    "name": "completion_only_loss",
+    "owner": "trl.trainer.sft_config:SFTConfig"
+   },
+   "data_seed": {
+    "annotation": "int | None",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 1294,
+    "name": "data_seed",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "dataloader_drop_last": {
+    "annotation": "bool",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 1320,
+    "name": "dataloader_drop_last",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "dataloader_in_order": {
+    "annotation": "bool",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 1363,
+    "name": "dataloader_in_order",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "dataloader_multiprocessing_context": {
+    "annotation": "str | None",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 1350,
+    "name": "dataloader_multiprocessing_context",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "dataloader_num_workers": {
+    "annotation": "int",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 1323,
+    "name": "dataloader_num_workers",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "dataloader_persistent_workers": {
+    "annotation": "bool",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 1335,
+    "name": "dataloader_persistent_workers",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "dataloader_pin_memory": {
+    "annotation": "bool",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 1332,
+    "name": "dataloader_pin_memory",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "dataloader_prefetch_factor": {
+    "annotation": "int | None",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 1341,
+    "name": "dataloader_prefetch_factor",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "dataset_kwargs": {
+    "annotation": "dict[str, Any] | str | None",
+    "choices": null,
+    "file": "trl/trainer/sft_config.py",
+    "init": true,
+    "line": 185,
+    "name": "dataset_kwargs",
+    "owner": "trl.trainer.sft_config:SFTConfig"
+   },
+   "dataset_num_proc": {
+    "annotation": "int | None",
+    "choices": null,
+    "file": "trl/trainer/sft_config.py",
+    "init": true,
+    "line": 193,
+    "name": "dataset_num_proc",
+    "owner": "trl.trainer.sft_config:SFTConfig"
+   },
+   "dataset_text_field": {
+    "annotation": "str",
+    "choices": null,
+    "file": "trl/trainer/sft_config.py",
+    "init": true,
+    "line": 181,
+    "name": "dataset_text_field",
+    "owner": "trl.trainer.sft_config:SFTConfig"
+   },
+   "ddp_backend": {
+    "annotation": "str | None",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 1431,
+    "name": "ddp_backend",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "ddp_broadcast_buffers": {
+    "annotation": "bool | None",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 1413,
+    "name": "ddp_broadcast_buffers",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "ddp_bucket_cap_mb": {
+    "annotation": "int | None",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 1404,
+    "name": "ddp_bucket_cap_mb",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "ddp_find_unused_parameters": {
+    "annotation": "bool | None",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 1395,
+    "name": "ddp_find_unused_parameters",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "ddp_static_graph": {
+    "annotation": "bool | None",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 1422,
+    "name": "ddp_static_graph",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "ddp_timeout": {
+    "annotation": "int",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 1438,
+    "name": "ddp_timeout",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "debug": {
+    "annotation": "str | list[DebugOption]",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 1469,
+    "name": "debug",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "deepspeed": {
+    "annotation": "dict | str | None",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 1463,
+    "name": "deepspeed",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "disable_tqdm": {
+    "annotation": "bool | None",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 1053,
+    "name": "disable_tqdm",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "do_eval": {
+    "annotation": "bool",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 1489,
+    "name": "do_eval",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "do_predict": {
+    "annotation": "bool",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 1495,
+    "name": "do_predict",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "do_train": {
+    "annotation": "bool",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 1483,
+    "name": "do_train",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "enable_jit_checkpoint": {
+    "annotation": "bool",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 1207,
+    "name": "enable_jit_checkpoint",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "eos_token": {
+    "annotation": "str | None",
+    "choices": null,
+    "file": "trl/trainer/sft_config.py",
+    "init": true,
+    "line": 197,
+    "name": "eos_token",
+    "owner": "trl.trainer.sft_config:SFTConfig"
+   },
+   "eval_accumulation_steps": {
+    "annotation": "int | None",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 1153,
+    "name": "eval_accumulation_steps",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "eval_delay": {
+    "annotation": "float",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 1119,
+    "name": "eval_delay",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "eval_do_concat_batches": {
+    "annotation": "bool",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 1141,
+    "name": "eval_do_concat_batches",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "eval_on_start": {
+    "annotation": "bool",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 1135,
+    "name": "eval_on_start",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "eval_packing": {
+    "annotation": "bool | None",
+    "choices": null,
+    "file": "trl/trainer/sft_config.py",
+    "init": true,
+    "line": 253,
+    "name": "eval_packing",
+    "owner": "trl.trainer.sft_config:SFTConfig"
+   },
+   "eval_steps": {
+    "annotation": "float | None",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 1110,
+    "name": "eval_steps",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "eval_strategy": {
+    "annotation": "IntervalStrategy | str",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 1106,
+    "name": "eval_strategy",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "eval_use_gather_object": {
+    "annotation": "bool",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 1147,
+    "name": "eval_use_gather_object",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "fp16": {
+    "annotation": "bool",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 880,
+    "name": "fp16",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "fp16_full_eval": {
+    "annotation": "bool",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 892,
+    "name": "fp16_full_eval",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "fsdp": {
+    "annotation": "str | None",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 1447,
+    "name": "fsdp",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "fsdp_config": {
+    "annotation": "dict[str, Any] | str | None",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 1455,
+    "name": "fsdp_config",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "full_determinism": {
+    "annotation": "bool",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 1284,
+    "name": "full_determinism",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "gradient_accumulation_steps": {
+    "annotation": "int",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 849,
+    "name": "gradient_accumulation_steps",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "gradient_checkpointing": {
+    "annotation": "bool",
+    "choices": null,
+    "file": "trl/trainer/base_config.py",
+    "init": true,
+    "line": 61,
+    "name": "gradient_checkpointing",
+    "owner": "trl.trainer.base_config:_BaseConfig"
+   },
+   "gradient_checkpointing_kwargs": {
+    "annotation": "dict[str, Any] | str | None",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 934,
+    "name": "gradient_checkpointing_kwargs",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "greater_is_better": {
+    "annotation": "bool | None",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 1264,
+    "name": "greater_is_better",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "hub_always_push": {
+    "annotation": "bool",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 1242,
+    "name": "hub_always_push",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "hub_model_id": {
+    "annotation": "str | None",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 1233,
+    "name": "hub_model_id",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "hub_private_repo": {
+    "annotation": "bool | None",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 1224,
+    "name": "hub_private_repo",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "hub_revision": {
+    "annotation": "str | None",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 1246,
+    "name": "hub_revision",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "hub_strategy": {
+    "annotation": "HubStrategy | str",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 1236,
+    "name": "hub_strategy",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "hub_token": {
+    "annotation": "str | None",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 1218,
+    "name": "hub_token",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "ignore_data_skip": {
+    "annotation": "bool",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 1270,
+    "name": "ignore_data_skip",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "include_for_metrics": {
+    "annotation": "list[str]",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 1161,
+    "name": "include_for_metrics",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "include_num_input_tokens_seen": {
+    "annotation": "str | bool",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 1028,
+    "name": "include_num_input_tokens_seen",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "label_names": {
+    "annotation": "list[str] | None",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 1377,
+    "name": "label_names",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "label_smoothing_factor": {
+    "annotation": "float",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 869,
+    "name": "label_smoothing_factor",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "learning_rate": {
+    "annotation": "float",
+    "choices": null,
+    "file": "trl/trainer/sft_config.py",
+    "init": true,
+    "line": 141,
+    "name": "learning_rate",
+    "owner": "trl.trainer.sft_config:SFTConfig"
+   },
+   "length_column_name": {
+    "annotation": "str",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 1387,
+    "name": "length_column_name",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "liger_kernel_config": {
+    "annotation": "dict[str, bool] | None",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 963,
+    "name": "liger_kernel_config",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "load_best_model_at_end": {
+    "annotation": "bool",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 1254,
+    "name": "load_best_model_at_end",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "local_rank": {
+    "annotation": "int",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 1508,
+    "name": "local_rank",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "log_level": {
+    "annotation": "str",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 1039,
+    "name": "log_level",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "log_level_replica": {
+    "annotation": "str",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 1046,
+    "name": "log_level_replica",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "log_on_each_node": {
+    "annotation": "bool",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 1013,
+    "name": "log_on_each_node",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "logging_first_step": {
+    "annotation": "bool",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 1010,
+    "name": "logging_first_step",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "logging_nan_inf_filter": {
+    "annotation": "bool",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 1022,
+    "name": "logging_nan_inf_filter",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "logging_steps": {
+    "annotation": "float",
+    "choices": null,
+    "file": "trl/trainer/base_config.py",
+    "init": true,
+    "line": 54,
+    "name": "logging_steps",
+    "owner": "trl.trainer.base_config:_BaseConfig"
+   },
+   "logging_strategy": {
+    "annotation": "IntervalStrategy | str",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 997,
+    "name": "logging_strategy",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "loss_type": {
+    "annotation": "str | None",
+    "choices": null,
+    "file": "trl/trainer/sft_config.py",
+    "init": true,
+    "line": 281,
+    "name": "loss_type",
+    "owner": "trl.trainer.sft_config:SFTConfig"
+   },
+   "lr_scheduler_kwargs": {
+    "annotation": "dict | str | None",
+    "choices": null,
+    "file": "trl/trainer/base_config.py",
+    "init": true,
+    "line": 78,
+    "name": "lr_scheduler_kwargs",
+    "owner": "trl.trainer.base_config:_BaseConfig"
+   },
+   "lr_scheduler_type": {
+    "annotation": "SchedulerType | str",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 788,
+    "name": "lr_scheduler_type",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "max_grad_norm": {
+    "annotation": "float",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 866,
+    "name": "max_grad_norm",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "max_length": {
+    "annotation": "int | None",
+    "choices": null,
+    "file": "trl/trainer/sft_config.py",
+    "init": true,
+    "line": 203,
+    "name": "max_length",
+    "owner": "trl.trainer.sft_config:SFTConfig"
+   },
+   "max_steps": {
+    "annotation": "int",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 779,
+    "name": "max_steps",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "metric_for_best_model": {
+    "annotation": "str | None",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 1258,
+    "name": "metric_for_best_model",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "model_init_kwargs": {
+    "annotation": "dict[str, Any] | str | None",
+    "choices": null,
+    "file": "trl/trainer/sft_config.py",
+    "init": true,
+    "line": 147,
+    "name": "model_init_kwargs",
+    "owner": "trl.trainer.sft_config:SFTConfig"
+   },
+   "neftune_noise_alpha": {
+    "annotation": "float | None",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 977,
+    "name": "neftune_noise_alpha",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "num_train_epochs": {
+    "annotation": "float",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 778,
+    "name": "num_train_epochs",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "optim": {
+    "annotation": "OptimizerNames | str",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 812,
+    "name": "optim",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "optim_args": {
+    "annotation": "str | None",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 816,
+    "name": "optim_args",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "optim_target_modules": {
+    "annotation": "None | str | list[str]",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 843,
+    "name": "optim_target_modules",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "output_dir": {
+    "annotation": "str | None",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 771,
+    "name": "output_dir",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "packing": {
+    "annotation": "bool",
+    "choices": null,
+    "file": "trl/trainer/sft_config.py",
+    "init": true,
+    "line": 223,
+    "name": "packing",
+    "owner": "trl.trainer.sft_config:SFTConfig"
+   },
+   "packing_strategy": {
+    "annotation": "str",
+    "choices": null,
+    "file": "trl/trainer/sft_config.py",
+    "init": true,
+    "line": 230,
+    "name": "packing_strategy",
+    "owner": "trl.trainer.sft_config:SFTConfig"
+   },
+   "pad_to_multiple_of": {
+    "annotation": "int | None",
+    "choices": null,
+    "file": "trl/trainer/sft_config.py",
+    "init": true,
+    "line": 249,
+    "name": "pad_to_multiple_of",
+    "owner": "trl.trainer.sft_config:SFTConfig"
+   },
+   "pad_token": {
+    "annotation": "str | None",
+    "choices": null,
+    "file": "trl/trainer/sft_config.py",
+    "init": true,
+    "line": 300,
+    "name": "pad_token",
+    "owner": "trl.trainer.sft_config:SFTConfig"
+   },
+   "padding_free": {
+    "annotation": "bool",
+    "choices": null,
+    "file": "trl/trainer/sft_config.py",
+    "init": true,
+    "line": 239,
+    "name": "padding_free",
+    "owner": "trl.trainer.sft_config:SFTConfig"
+   },
+   "parallelism_config": {
+    "annotation": "ParallelismConfig | None",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 1314,
+    "name": "parallelism_config",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "per_device_eval_batch_size": {
+    "annotation": "int",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 1128,
+    "name": "per_device_eval_batch_size",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "per_device_train_batch_size": {
+    "annotation": "int",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 777,
+    "name": "per_device_train_batch_size",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "prediction_loss_only": {
+    "annotation": "bool",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 1131,
+    "name": "prediction_loss_only",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "project": {
+    "annotation": "str",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 1074,
+    "name": "project",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "push_to_hub": {
+    "annotation": "bool",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 1215,
+    "name": "push_to_hub",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "remove_unused_columns": {
+    "annotation": "bool",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 1373,
+    "name": "remove_unused_columns",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "report_to": {
+    "annotation": "None | str | list[str]",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 1059,
+    "name": "report_to",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "restore_callback_states_from_checkpoint": {
+    "annotation": "bool",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 1276,
+    "name": "restore_callback_states_from_checkpoint",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "resume_from_checkpoint": {
+    "annotation": "str | None",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 1501,
+    "name": "resume_from_checkpoint",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "router_aux_loss_coef": {
+    "annotation": "float | None",
+    "choices": null,
+    "file": "trl/trainer/sft_config.py",
+    "init": true,
+    "line": 162,
+    "name": "router_aux_loss_coef",
+    "owner": "trl.trainer.sft_config:SFTConfig"
+   },
+   "run_name": {
+    "annotation": "str | None",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 1065,
+    "name": "run_name",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "save_on_each_node": {
+    "annotation": "bool",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 1192,
+    "name": "save_on_each_node",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "save_only_model": {
+    "annotation": "bool",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 1171,
+    "name": "save_only_model",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "save_steps": {
+    "annotation": "float",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 1183,
+    "name": "save_steps",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "save_strategy": {
+    "annotation": "SaveStrategy | str",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 1177,
+    "name": "save_strategy",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "save_total_limit": {
+    "annotation": "int | None",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 1201,
+    "name": "save_total_limit",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "seed": {
+    "annotation": "int",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 1293,
+    "name": "seed",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "shuffle_dataset": {
+    "annotation": "bool",
+    "choices": null,
+    "file": "trl/trainer/sft_config.py",
+    "init": true,
+    "line": 219,
+    "name": "shuffle_dataset",
+    "owner": "trl.trainer.sft_config:SFTConfig"
+   },
+   "skip_memory_metrics": {
+    "annotation": "bool",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 1475,
+    "name": "skip_memory_metrics",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "tf32": {
+    "annotation": "bool | None",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 898,
+    "name": "tf32",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "torch_compile": {
+    "annotation": "bool",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 940,
+    "name": "torch_compile",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "torch_compile_backend": {
+    "annotation": "str | None",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 943,
+    "name": "torch_compile_backend",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "torch_compile_mode": {
+    "annotation": "str | None",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 949,
+    "name": "torch_compile_mode",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "torch_empty_cache_steps": {
+    "annotation": "int | None",
+    "choices": null,
+    "file": "trl/trainer/base_config.py",
+    "init": true,
+    "line": 97,
+    "name": "torch_empty_cache_steps",
+    "owner": "trl.trainer.base_config:_BaseConfig"
+   },
+   "trackio_bucket_id": {
+    "annotation": "str | None",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 1089,
+    "name": "trackio_bucket_id",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "trackio_space_id": {
+    "annotation": "str | None",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 1078,
+    "name": "trackio_space_id",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "trackio_static_space_id": {
+    "annotation": "str | None | Literal[False]",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 1093,
+    "name": "trackio_static_space_id",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "train_sampling_strategy": {
+    "annotation": "str",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 1380,
+    "name": "train_sampling_strategy",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "truncation_mode": {
+    "annotation": "str",
+    "choices": null,
+    "file": "trl/trainer/sft_config.py",
+    "init": true,
+    "line": 211,
+    "name": "truncation_mode",
+    "owner": "trl.trainer.sft_config:SFTConfig"
+   },
+   "trust_remote_code": {
+    "annotation": "bool",
+    "choices": null,
+    "file": "trl/trainer/sft_config.py",
+    "init": true,
+    "line": 155,
+    "name": "trust_remote_code",
+    "owner": "trl.trainer.sft_config:SFTConfig"
+   },
+   "use_cache": {
+    "annotation": "bool",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 971,
+    "name": "use_cache",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "use_cpu": {
+    "annotation": "bool",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 1300,
+    "name": "use_cpu",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "use_liger_kernel": {
+    "annotation": "bool",
+    "choices": null,
+    "file": "trl/trainer/base_config.py",
+    "init": true,
+    "line": 90,
+    "name": "use_liger_kernel",
+    "owner": "trl.trainer.base_config:_BaseConfig"
+   },
+   "warmup_steps": {
+    "annotation": "float",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 798,
+    "name": "warmup_steps",
+    "owner": "transformers.training_args:TrainingArguments"
+   },
+   "weight_decay": {
+    "annotation": "float",
+    "choices": null,
+    "file": "transformers/training_args.py",
+    "init": true,
+    "line": 822,
+    "name": "weight_decay",
+    "owner": "transformers.training_args:TrainingArguments"
+   }
+  }
+ },
+ "wheels": {
+  "transformers-5.24.1-py3-none-any.whl": "505b39d3e45a3715f3acb81b858eb245ce1a462373b7f99e26f0dcd41ed4cd0f",
+  "trl-1.14.2-py3-none-any.whl": "bd97adb0284f2520ae8c5ebf243e2e4b3cbe50f09cb5964547e38dfc1d37694e"
+ }
+}

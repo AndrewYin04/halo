@@ -1,0 +1,106 @@
+# LoRA SFT of openai/gpt-oss-20b on guard's SFT rows (guard.build sft), one GPU (H100 80GB, H200 or B200).
+#
+# Launch (Modal):  HALO_ROOT=<Halo checkout> modal run modal_jobs/train.py --method sft --dataset data/sft.jsonl --gpu H100
+# Launch (shell):  halo launch sft <resolved copy of this file> --root <Halo checkout, competition branch>
+# Every key below cites the line that declares it: Halo files are relative to the Halo checkout (competition
+# branch, commit 4a6c0a60); trl/ and transformers/ files are inside the trl 1.14.2 and transformers 5.24.1
+# wheels pinned by Halo's uv.lock. tests/test_configs.py checks every citation and every key.
+# `dataset` and `output_dir` hold placeholders that modal_jobs/train.py replaces in the copy it launches
+# (a list-typed key cannot be overridden on the command line: agent-docs/reference/configuration-reference.md:771).
+
+# --- Model ---
+model_name_or_path: openai/gpt-oss-20b  # trl/trainer/model_config.py:81; the release, MXFP4 experts decoded to bf16 at load (agent-docs/models/gpt-oss.md:80)
+model_revision: 6cee5e81ee83917806bbde320786a8fb61efebee  # trl/trainer/model_config.py:85; the revision guard's tokenizer and the served base use
+model_init_kwargs:  # trl/trainer/sft_config.py:147; written onto the loaded config (halo/configs/script_arguments.py:460)
+  router_aux_loss_coef: 0.001  # transformers/models/gpt_oss/configuration_gpt_oss.py:70; the hub config ships 0.9 (agent-docs/models/gpt-oss.md:140-142)
+  output_router_logits: true  # transformers/models/gpt_oss/configuration_gpt_oss.py:71; as examples/sft/gptoss/gptoss-20b-multinode-ep.yaml:10
+
+# ==== ATTENTION SINKS POLICY: one variable, decided by the smoke test, the same in every stage ====
+# Option A: reset_sinks: true. Sinks neutralized; Hopper runs the fused FA3 kernel
+#   (agent-docs/optimization/flash-attention.md:15), B200 runs FA4. The adapter must be MERGED before serving
+#   (modal_jobs/train.py::merge_adapter), because vLLM serves an adapter over the base's live sinks
+#   (agent-docs/reference/checkpoints.md:371-373).
+# Option B (this file, chosen by the smoke test): reset_sinks: false. Pretrained sinks live and frozen, the only live policy an adapter run accepts
+#   (agent-docs/models/gpt-oss.md:41). Hopper has no sink-carrying fused kernel, so attention runs `eager`
+#   (examples/grpo/environmental/gptoss/vllm/gptoss-20b-code-contests-lora-ep1.yaml:10), B200 runs FA4. The adapter
+#   serves directly with vLLM --lora-modules.
+# modal_jobs/train.py --sinks reset|live sets both keys together and picks the kernel for the GPU; it refuses
+# a pair the table above does not list.
+reset_sinks: false  # halo/configs/script_arguments.py:85. Smoke test: reset sinks start SFT at loss 8.02 / token
+# accuracy 0.16 on a 20-step run, live sinks at 1.23 / 0.82 (same data, seed); live keeps step 0 equal to the base
+attn_implementation: eager  # trl/trainer/model_config.py:96; Hopper + live sinks (agent-docs/models/gpt-oss.md:41); flex gave the
+# same losses but ran 25% slower in the smoke test; train.py picks FA4 on B200
+
+# --- Chat format (harmony, reasoning in `thinking`; reference/halo-audit.md Summary items 9-10) ---
+# The served template (guard/README.md, modal_jobs/eval.py): Halo's harmony template with the system header's
+# `Current date:` pinned (guard/render_check.py pinned_date_template), so training rows, served prompts and
+# reruns on other days are the same tokens. modal_jobs/train.py uploads this repository to /opt/guard.
+chat_template: /opt/guard/guard/assets/templates/gpt-oss-harmony-pinned-date.jinja  # halo/configs/script_arguments.py:229; an absolute path (halo/model_loading/tokenizer_setup.py:104-124)
+force_chat_template: true  # halo/configs/script_arguments.py:236; needed to replace the shipped template (halo/model_loading/tokenizer_setup.py:127-137)
+conversation_field: prompt  # halo/configs/sft.py:30; guard.build writes the conversation under `prompt`
+tools_field: tools  # halo/configs/script_arguments.py:252; JSON text or null per row
+reasoning_effort_field: reasoning_effort  # halo/configs/script_arguments.py:259; rows carry "low"
+train_on_completions_only: true  # halo/configs/sft.py:44
+# `<|start|>assistant` opens every assistant turn, so it marks both the trained reply and the scripted tool call that
+# guard's tool-output rows carry in the prompt (`to=functions.open_document ...<|call|>`), which the model never
+# generates at eval. train_on_last_assistant_only keeps the loss on the last turn only, as DPO and offline GRPO do
+# (their prompt is never scored); without it every row with a scripted call trains it as model output.
+# Within the last turn, analysis AND final channel train as one span through the segment closer `<|end|>`
+# (branch code, commit dbfe106a: agent-docs/models/gpt-oss.md:100; tests/cpu/data/test_segmented_turn_spans.py:165-191).
+# Halo finds that closer by rendering a probe message whose reasoning is in `reasoning_content`
+# (halo/data/chat_render.py:164); the harmony template reads `thinking`, and only transformers 5's reasoning-field
+# aliasing (transformers/utils/chat_template_utils.py:674-686) copies one into the other. Under transformers 4 no
+# analysis channel trains. modal_jobs/train.py therefore runs guard.halo_mask_check (Halo's own tokenization and
+# collator, in the training image) on the dataset and refuses to launch unless every row trains exactly its last
+# turn's reasoning and answer.
+assistant_message_template: <|start|>assistant  # halo/configs/sft.py:47
+train_on_last_assistant_only: true  # halo/configs/sft.py:332; needs train_on_completions_only (see above)
+
+# --- Dataset ---
+dataset: /mnt/halo/datasets/REPLACE-AT-LAUNCH-sft.jsonl  # halo/configs/script_arguments.py:194; replaced at launch
+test_size: 0.05  # halo/configs/script_arguments.py:211; a JSONL has no test split (agent-docs/data/dataset-formats.md:13-15)
+
+# --- LoRA: attention only, so vLLM 0.32.0 loads the adapter (agent-docs/reference/checkpoints.md:359-370) ---
+use_peft: true  # trl/trainer/model_config.py:103
+lora_r: 32  # trl/trainer/model_config.py:107; serve with --max-lora-rank 32 (agent-docs/reference/checkpoints.md:359-362)
+lora_alpha: 64  # trl/trainer/model_config.py:111; alpha = 2 * rank (agent-docs/optimization/peft.md:113)
+lora_dropout: 0.0  # trl/trainer/model_config.py:115; stated, since leaving it out keeps TRL's 0.05 (agent-docs/optimization/peft.md:120-125)
+lora_target_modules:  # trl/trainer/model_config.py:119; no expert projections, no lora_modules_to_save
+- q_proj
+- k_proj
+- v_proj
+- o_proj
+
+# --- Lengths ---
+# SFT drops a row longer than max_length (halo/data/pipeline/text_rows.py:140-150). 1280 is guard.render_check's
+# suggestion on the CPU pipeline data; modal_jobs/train.py runs guard.render_check on the real dataset first and
+# refuses to launch when its longest row exceeds this value.
+max_length: 1280  # trl/trainer/sft_config.py:203
+packing: false  # trl/trainer/sft_config.py:223; padded rows, because eager (option B) refuses packing (agent-docs/models/gpt-oss.md:22)
+
+# --- Schedule (one GPU) ---
+per_device_train_batch_size: 1  # transformers/training_args.py:777
+per_device_eval_batch_size: 1  # transformers/training_args.py:1128
+gradient_accumulation_steps: 16  # transformers/training_args.py:849; 16 rows per optimizer step
+gradient_checkpointing: true  # trl/trainer/base_config.py:61; 80 GB parts keep it on (agent-docs/models/gpt-oss.md:76)
+num_train_epochs: 2  # transformers/training_args.py:778
+learning_rate: 1.0e-04  # trl/trainer/sft_config.py:141; LoRA SFT start (agent-docs/optimization/peft.md:127-131)
+lr_scheduler_type: cosine  # transformers/training_args.py:788
+warmup_steps: 0.05  # transformers/training_args.py:798; a float in [0, 1) is a ratio of total steps
+weight_decay: 0.0  # transformers/training_args.py:822
+max_grad_norm: 1.0  # transformers/training_args.py:866
+
+# --- Evaluation, checkpoints, logging ---
+eval_strategy: steps  # transformers/training_args.py:1106
+eval_steps: 50  # transformers/training_args.py:1110
+save_strategy: steps  # transformers/training_args.py:1177; a LoRA run saves the adapter only (human-docs/checkpoints.md:23)
+save_steps: 100  # transformers/training_args.py:1183
+save_total_limit: 3  # transformers/training_args.py:1201
+save_only_model: true  # transformers/training_args.py:1171
+output_dir: /mnt/halo/checkpoints/REPLACE-AT-LAUNCH  # transformers/training_args.py:771; replaced at launch
+logging_steps: 1  # trl/trainer/base_config.py:54
+logging_first_step: true  # transformers/training_args.py:1010
+report_to: none  # transformers/training_args.py:1059
+seed: 42  # transformers/training_args.py:1293
+data_seed: 42  # transformers/training_args.py:1294
+dataloader_num_workers: 2  # transformers/training_args.py:1323

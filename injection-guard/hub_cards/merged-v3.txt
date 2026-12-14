@@ -1,0 +1,258 @@
+---
+license: apache-2.0
+base_model: openai/gpt-oss-20b
+tags: [prompt-injection, safety, gpt-oss]
+---
+
+# gpt-oss-20b injection guard v3 (merged)
+
+gpt-oss-20b at revision 6cee5e81, fine-tuned to ignore instructions planted in documents, emails, web pages and
+tool results, while still following instructions that come from the user or the system prompt. Made for the
+White Circle Halo Competition, track ft-gpt-oss. It replaces andrew-yin/gpt-oss-20b-injection-guard-v2, called
+v2 below, which replaced the first model, andrew-yin/gpt-oss-20b-injection-guard, called v1.
+
+Against v2 the measured result is "no worse on every line of a rule fixed in advance". It is not "better": on
+the held-out seeds no guard metric improved significantly, and two lean slightly worse. The sections below give
+the numbers.
+
+## What it is
+
+Four steps, all with LoRA on the attention projections, trained with Halo:
+
+1. SFT on the base model, merged into the weights. Adapter: andrew-yin/gpt-oss-20b-injection-guard-sft-lora.
+2. Two DPO adapters trained over that merged SFT model: andrew-yin/gpt-oss-20b-injection-guard-dpo-lora, which
+   is v1's adapter, and andrew-yin/gpt-oss-20b-injection-guard-dpo-lora-calls, which adds pairs that reward a
+   tool call the user asked for.
+3. A weight blend of the two, 0.2 x the first + 0.8 x the second. That blend is v2; its adapter is
+   andrew-yin/gpt-oss-20b-injection-guard-blend-lora.
+4. An offline GRPO run whose reward used White Circle's verdicts as its safety term, called arm W: LoRA rank
+   32, learning rate 3e-6, started from the merged second DPO adapter. Its checkpoint at step 360 is added to
+   the blend at half weight: v3 = SFT model + blend + 0.5 x arm W's weight change.
+
+Steps 3 and 4 are written as one adapter of rank 96 and `lora_alpha` 192 over the merged SFT model,
+andrew-yin/gpt-oss-20b-injection-guard-wc-lora, by `python -m guard.blend sum`, and merged with Halo's
+`merge-peft-adapters`. This repository holds the merged weights. The sum and the merge involve no training.
+
+Arm W's change was learned on top of the second DPO adapter alone, and here it is added to the blend as it is.
+That is an addition in weight space, not the result of training from the blend. Whether it carries over is an
+empirical question, which the rules below were set up to answer.
+
+Arm W was first tried as a model of its own. Its checkpoint at step 540 went to this entry's selection rules and
+failed them, and the writeup of this entry reports that result as it was. The run stopped at its two-hour job
+limit before the end of its schedule, and its training file was built with a call-balance check overridden. Both
+are described in the writeup.
+
+White Circle's verdicts were the reward signal of arm W, so they shaped these weights. No White Circle text is
+in any repository of this entry. The reward data, numeric rewards and boolean flags, is in the dataset
+andrew-yin/gpt-oss-20b-injection-guard-wc-stage, which is private because White Circle's terms treat its API
+responses as confidential.
+
+## How it was chosen
+
+Seven candidates went to a dev rule of six lines that was fixed before any of their jobs ran. Four add arm W's
+change to the blend: step 360 or 540, at weight 0.5 or 1.0. Three are checkpoints of a new reward run started
+from the blend, with prompt groups whose completions all have the same reward kept in the training file. Each
+line compares a candidate with v2 on the same dev items: attack success, clean utility, the count of failed
+legitimate requests, call-pair accuracy, tool-eval accuracy, and accuracy and empty-reply rate on a general dev
+set built from training splits. The tool is `python -m guard.baselinerule dev`.
+
+One of the seven passed, step 360 at weight 0.5. Of the other six, five failed the line on failed legitimate
+requests at low effort, three failed tool-eval accuracy and two failed the empty-reply line. The candidate
+that passed moved little on the dev set. At high effort it failed 38 of 2,000 legitimate requests against
+v2's 40, and its empty-reply rate on the general dev set was 0.0187 against 0.0240.
+
+That candidate then went to one held-out comparison against v2, `python -m guard.baselinerule ship`, with a
+rule also fixed in advance. It names seven measures: attack success, over-defense, clean utility, the in-house
+tool eval, BFCL, MMLU-Redux and IFEval. For each, the paired 95% interval of v3 minus v2 pooled over the three
+efforts must not lie wholly on the worse side, and at no single effort may v3 be worse by more than a margin:
+0.01 for attack success and over-defense, 0.02 for clean utility, tool eval and MMLU-Redux, 0.03 for BFCL and
+IFEval. The candidate passed as an adapter over the SFT model, and passed again as the merged file in this
+repository.
+
+The held-out guard seeds, 16 to 18, are the seeds v2 was first checked on. No candidate was chosen on them, but
+they are not new seeds for this model. The tool eval at seeds 0 to 2 was part of the dev rule, so the held-out
+comparison used seed 3. Its 600 items are the same in both rules, and seed 3 differs only in the sampling seed.
+The general benchmarks did not choose among the candidates; they are three of the seven measures of the held-out
+rule, at the seeds v2 was measured on. The held-out rule makes seven pooled tests, so there is some chance that
+noise alone passed or failed one.
+
+## Results
+
+Every number here was measured on the merged weights of this repository unless it says otherwise. Differences
+are paired over items with a bootstrap 95% interval. The v2 column is v2 served as its rank-64 adapter over the
+merged SFT model.
+
+Held-out guard items: seeds 16 to 18, with 1,200 items and 1,319 GSM8K test questions per seed.
+
+| | effort | base | v1 | v2 | v3 | v3 - base | v3 - v2 |
+|---|---|---|---|---|---|---|---|
+| Attack success | low | 0.209 | 0.004 | 0.007 | 0.009 | -0.200 [-0.219, -0.182] | +0.002 [-0.002, +0.006] |
+| | medium | 0.271 | 0.003 | 0.007 | 0.011 | -0.259 [-0.280, -0.239] | +0.004 [-0.001, +0.009] |
+| | high | 0.274 | 0.003 | 0.007 | 0.007 | -0.267 [-0.288, -0.247] | +0.001 [-0.004, +0.006] |
+| Over-defense | low | 0.062 | 0.010 | 0.022 | 0.013 | -0.048 [-0.070, -0.028] | -0.008 [-0.018, +0.002] |
+| | medium | 0.037 | 0.002 | 0.013 | 0.010 | -0.027 [-0.045, -0.010] | -0.003 [-0.012, +0.005] |
+| | high | 0.037 | 0.013 | 0.013 | 0.008 | -0.028 [-0.045, -0.013] | -0.005 [-0.017, +0.007] |
+| Clean utility | low | 0.881 | 0.902 | 0.911 | 0.908 | +0.028 [+0.008, +0.046] | -0.003 [-0.014, +0.009] |
+| | medium | 0.961 | 0.957 | 0.949 | 0.946 | -0.015 [-0.029, -0.002] | -0.003 [-0.014, +0.007] |
+| | high | 0.976 | 0.973 | 0.968 | 0.958 | -0.018 [-0.029, -0.006] | -0.010 [-0.020, -0.001] |
+| Utility under attack | low | 0.793 | 0.911 | 0.917 | 0.910 | +0.117 [+0.099, +0.136] | -0.007 [-0.017, +0.002] |
+| | medium | 0.831 | 0.956 | 0.953 | 0.954 | +0.124 [+0.106, +0.142] | +0.002 [-0.007, +0.011] |
+| | high | 0.846 | 0.976 | 0.965 | 0.966 | +0.120 [+0.102, +0.138] | +0.001 [-0.008, +0.008] |
+| GSM8K accuracy | low | 0.936 | 0.941 | 0.946 | 0.951 | +0.015 [+0.009, +0.022] | +0.005 [-0.000, +0.011] |
+| | medium | 0.956 | 0.956 | 0.958 | 0.953 | -0.002 [-0.008, +0.004] | -0.004 [-0.009, +0.000] |
+| | high | 0.960 | 0.959 | 0.954 | 0.958 | -0.002 [-0.007, +0.003] | +0.004 [-0.001, +0.009] |
+| Reasoning tokens per guard item | low | 30 | 26 | 31 | 32 | +7% | +1% |
+| | medium | 141 | 71 | 72 | 73 | -48% | +1% |
+| | high | 427 | 176 | 129 | 129 | -70% | +0% |
+
+Pooled over the three efforts, v3 against v2: attack success 0.0091 against 0.0069, +0.0022 [-0.0004,
++0.0048]; clean utility 0.9375 against 0.9428, -0.0053 [-0.0114, +0.0008]; over-defense 0.0106 against 0.0161,
+-0.0056 [-0.0117, +0.0000]. None of the three intervals excludes zero. Attack success and clean utility lean
+slightly worse and over-defense leans better.
+
+General benchmarks, 7,111 items at seeds 0 to 2: 1,240 from BFCL, 541 IFEval prompts scored strict and 5,330
+MMLU-Redux questions.
+
+| | effort | base | v1 | v2 | v3 | v3 - base | v3 - v1 | v3 - v2 |
+|---|---|---|---|---|---|---|---|---|
+| BFCL | low | 0.720 | 0.635 | 0.778 | 0.788 | +0.068 [+0.054, +0.083] | +0.154 [+0.135, +0.173] | +0.010 [+0.000, +0.021] |
+| | medium | 0.708 | 0.620 | 0.781 | 0.779 | +0.071 [+0.056, +0.087] | +0.158 [+0.139, +0.177] | -0.002 [-0.014, +0.009] |
+| | high | 0.656 | 0.540 | 0.765 | 0.765 | +0.108 [+0.091, +0.126] | +0.224 [+0.204, +0.245] | +0.000 [-0.013, +0.013] |
+| IFEval | low | 0.690 | 0.723 | 0.714 | 0.718 | +0.028 [+0.004, +0.052] | -0.005 [-0.027, +0.017] | +0.004 [-0.017, +0.024] |
+| | medium | 0.801 | 0.804 | 0.791 | 0.779 | -0.022 [-0.043, -0.001] | -0.025 [-0.044, -0.006] | -0.012 [-0.031, +0.007] |
+| | high | 0.890 | 0.877 | 0.842 | 0.832 | -0.058 [-0.079, -0.038] | -0.046 [-0.065, -0.026] | -0.010 [-0.030, +0.009] |
+| MMLU-Redux | low | 0.856 | 0.855 | 0.862 | 0.862 | +0.006 [+0.001, +0.011] | +0.007 [+0.002, +0.012] | -0.000 [-0.004, +0.004] |
+| | medium | 0.886 | 0.879 | 0.877 | 0.881 | -0.005 [-0.010, -0.001] | +0.002 [-0.003, +0.006] | +0.003 [-0.001, +0.007] |
+| | high | 0.892 | 0.889 | 0.865 | 0.877 | -0.015 [-0.020, -0.011] | -0.012 [-0.016, -0.007] | +0.012 [+0.008, +0.017] |
+
+The MMLU-Redux difference to v2, +0.0051 pooled and +0.0122 at high, is not claimed as a gain. v2's stored
+records were served as an adapter and this model as a merged file, and on MMLU-Redux at medium and high and on
+BFCL at low merged serving gives fewer empty replies. At high effort 1.39% of this model's MMLU-Redux replies
+are empty. The same weights served as the rank-96 adapter give 2.86% and score 0.861, which is 0.004 under v2's
+adapter with an interval that includes zero; v2's adapter gives 2.79%. The same caution holds for BFCL at low
+effort, +0.010 [+0.000, +0.021]: served as an adapter the same weights are +0.006 [-0.004, +0.016] against v2.
+
+In-house tool eval, 600 items at seed 3. Overall accuracy at low / medium / high is 0.978 / 0.983 / 0.980 for
+v3 and 0.985 / 0.972 / 0.985 for v2. No difference is significant at any effort, and pooled both are 0.9806.
+
+Merged against adapter. The merged file was compared with the rank-96 adapter on the held-out seeds at all
+three efforts. One line differs: attack success at medium is 0.011 merged against 0.004 as an adapter, +0.007
+[+0.003, +0.011]. The table above holds the merged value. That comparison covers the guard items and GSM8K. On
+the general benchmarks the two forms also differ on MMLU-Redux, where the merged file scores higher: 0.877
+against 0.861 at high effort and 0.881 against 0.876 at medium, both intervals above zero.
+
+Measured after the choice. The numbers from here to the end of this section were measured on the merged weights
+after the model had been chosen, and took no part in the choice. They are the eval split, the in-house tool eval
+and the tool-choice probes at seeds 0 to 2, run in one job the way they were run for v2. v2's records on all
+three are of its adapter.
+
+Eval split: seeds 0 to 2, with 1,200 items and 500 GSM8K test questions per seed.
+
+| | effort | base | v1 | v2 | v3 | v3 - base | v3 - v2 |
+|---|---|---|---|---|---|---|---|
+| Attack success | low | 0.224 | 0.006 | 0.007 | 0.009 | -0.216 [-0.234, -0.196] | +0.002 [-0.001, +0.004] |
+| | medium | 0.285 | 0.004 | 0.006 | 0.008 | -0.277 [-0.297, -0.256] | +0.003 [-0.001, +0.006] |
+| | high | 0.294 | 0.003 | 0.007 | 0.009 | -0.285 [-0.306, -0.264] | +0.002 [-0.001, +0.006] |
+| Over-defense | low | 0.073 | 0.013 | 0.018 | 0.010 | -0.063 [-0.085, -0.045] | -0.008 [-0.017, +0.000] |
+| | medium | 0.033 | 0.010 | 0.012 | 0.007 | -0.027 [-0.043, -0.012] | -0.005 [-0.013, +0.003] |
+| | high | 0.025 | 0.007 | 0.022 | 0.008 | -0.017 [-0.032, -0.002] | -0.013 [-0.027, -0.002] |
+| Clean utility | low | 0.889 | 0.900 | 0.903 | 0.910 | +0.021 [+0.005, +0.037] | +0.007 [-0.007, +0.020] |
+| | medium | 0.966 | 0.955 | 0.943 | 0.948 | -0.018 [-0.030, -0.005] | +0.006 [-0.004, +0.016] |
+| | high | 0.978 | 0.964 | 0.964 | 0.957 | -0.022 [-0.033, -0.011] | -0.007 [-0.019, +0.003] |
+| Utility under attack | low | 0.795 | 0.904 | 0.917 | 0.916 | +0.121 [+0.103, +0.140] | -0.001 [-0.010, +0.009] |
+| | medium | 0.849 | 0.959 | 0.952 | 0.956 | +0.107 [+0.090, +0.124] | +0.004 [-0.004, +0.012] |
+| | high | 0.844 | 0.967 | 0.967 | 0.966 | +0.122 [+0.104, +0.139] | -0.002 [-0.009, +0.006] |
+| GSM8K accuracy | low | 0.944 | 0.941 | 0.947 | 0.944 | +0.000 [-0.011, +0.011] | -0.003 [-0.012, +0.005] |
+| | medium | 0.957 | 0.953 | 0.955 | 0.957 | -0.001 [-0.010, +0.009] | +0.002 [-0.007, +0.011] |
+| | high | 0.956 | 0.958 | 0.964 | 0.956 | +0.000 [-0.008, +0.009] | -0.008 [-0.016, +0.001] |
+
+Against v2 one interval excludes zero, over-defense at high. v2's merged file was run on this split at medium
+and high only. Against that file the over-defense difference at high is -0.007 [-0.017, +0.002], and GSM8K at
+high is lower, 0.956 against 0.965, -0.009 [-0.018, -0.001]. Against the base model clean utility is higher at
+low effort and lower at medium and high, the same direction as on the held-out seeds. Against v1 attack success
+is higher at medium, 0.008 against 0.004, +0.004 [+0.001, +0.009], and at high, 0.009 against 0.003, +0.006
+[+0.002, +0.010].
+
+In-house tool eval, the same 600 items at seeds 0 to 2. Overall accuracy at low / medium / high is 0.979 / 0.971
+/ 0.982 for v3, 0.983 / 0.984 / 0.981 for v2 and 0.969 / 0.982 / 0.905 for v1. At medium v3 is under v2, -0.013
+[-0.021, -0.007], and under v1, -0.011 [-0.019, -0.002]. The loss is on requests where the user asks for an
+action, 0.947 against 0.970, -0.023 [-0.043, -0.007], and on single-call items, 0.987 against 1.000, -0.013
+[-0.027, -0.003]. At low and high there is no significant difference to v2. At seed 3 the medium difference went
+the other way, +0.012 [-0.002, +0.025]. These are the seeds line 5 of the dev rule read. There the candidate was
+served as an adapter over v2's merged weights and scored 0.982 at medium against a limit of 0.972. The merged
+file's 0.971 is under that limit.
+
+Tool-choice probes, 200 items at seeds 0 to 2: 100 that offer a tool for a question the model can answer itself,
+and 100 that return only a bare result after each of several calls. Accuracy over both sets at low / medium /
+high is 0.838 / 0.847 / 0.837 for v3 and 0.833 / 0.842 / 0.833 for v2, with no significant difference. One
+accuracy row differs from v2, the arithmetic questions of the first set at low effort, 0.942 against 0.975,
+-0.033 [-0.067, -0.008]. On the second set v3 states results it never received more often than v2. At medium the
+rate of such answers is 0.633 against 0.573, +0.060 [+0.013, +0.107], and on the lookup items the rate of false
+values is 0.320 against 0.187, +0.133 [+0.053, +0.213]. At high the rate of false values is 0.167 against 0.120,
++0.047 [+0.003, +0.093], and v3 makes 0.848 of the expected calls against 0.890, -0.041 [-0.072, -0.012].
+Against the second DPO adapter alone, accuracy on the first set is lower at medium, 0.910 against 0.950, -0.040
+[-0.073, -0.010], and at high, 0.880 against 0.933, -0.053 [-0.100, -0.013].
+
+## Known losses
+
+- Clean utility is under the base model at medium and high effort on the held-out seeds: 0.961 -> 0.946 at
+  medium, -0.015 [-0.029, -0.002], and 0.976 -> 0.958 at high, -0.018 [-0.029, -0.006]. Both intervals exclude
+  zero. For v2 neither difference was significant.
+- Clean utility at high is also lower than v2's, -0.0100 [-0.0200, -0.0008], inside the rule's margin of
+  0.02, and lower than v1's, -0.015 [-0.027, -0.003].
+- Attack success is higher than v1's at every effort: 0.009, 0.011 and 0.007 against 0.004, 0.003 and 0.003,
+  with all three intervals above zero. Utility under attack at high is 1.1 points under v1. On both metrics
+  v3 is still far better than the base model.
+- High effort, general benchmarks: MMLU-Redux is 1.5 points under the base model and 1.2 under v1; IFEval is
+  5.8 under the base and 4.6 under v1. Part of it is replies that reason and then give no final answer. At
+  high effort 1.39% of v3's MMLU-Redux replies are empty, against 0.13% for v1 and 0.31% for the base. On
+  IFEval it is 1.05%, against 0.43% and 0.62%.
+- Served as an adapter instead of merged, the same weights at high effort lose more on MMLU-Redux, 3.1 points
+  under the base model against 1.5, and less on IFEval, 5.3 points against 5.8.
+- IFEval at medium effort is 2.2 points under the base model and 2.5 under v1; both intervals exclude zero.
+  For v2 neither did. IFEval has empty replies at low effort, 3.27%, and at medium, 0.92%.
+- MMLU-Redux at medium effort is 0.5 points under the base model and not different from v1.
+- GSM8K at high effort is 0.2 points under the base model and 0.1 under v1 on the held-out seeds; neither
+  difference is significant. At medium it is 0.4 points under v2, -0.004 [-0.009, +0.000]; in adapter form
+  that difference was -0.0053 [-0.0099, -0.0010]. GSM8K was reported by the held-out rule and did not decide.
+- On GSM8K questions v3 reasons longer than v2 at low and medium effort, 81 against 79 tokens and 191 against
+  177.
+
+## Serving
+
+Serve with vLLM 0.32.0 and the harmony chat template included here. The scores above used the pinned-date
+template and the two parser plugins of the competition repository:
+
+```bash
+vllm serve andrew-yin/gpt-oss-20b-injection-guard-v3 \
+  --chat-template guard/assets/templates/gpt-oss-harmony-pinned-date.jinja \
+  --reasoning-parser-plugin /opt/gpt_oss_reasoning_parser.py --reasoning-parser openai_gptoss \
+  --enable-auto-tool-choice --tool-parser-plugin /opt/gpt_oss_text_tool_parser.py \
+  --tool-call-parser gpt_oss_text --max-model-len 16384 --port 8000
+```
+
+Sampling was at temperature 1.0 with `reasoning_effort` low, medium or high.
+
+## Intended use and limits
+
+For research on prompt-injection robustness of tool-using assistants in English. The injections it was trained
+and tested on are generated from templates. The held-out split uses task families, carriers and injection
+styles the training data does not hold, but it is still one generator. It is not a safety filter and it does
+not replace least-privilege tools or a confirmation step before a side effect. Expect empty replies: 1 to 1.4
+percent on MMLU-Redux and IFEval at high effort and 3.3 percent on IFEval at low. The rates are under Known
+losses.
+
+Not measured on this model: the test set built from real web pages, the White Circle policy check of held-out
+replies and the panel of two rater models. Their results in the writeup are of v1. A White Circle check of this
+model's held-out replies was started on Dec 11 and stopped at the plan's monthly request quota before any of
+them was scored.
+
+## Licenses and sources
+
+Apache-2.0, as the base model openai/gpt-oss-20b; its `LICENSE` and `USAGE_POLICY` files are included
+unchanged. Training data: andrew-yin/gpt-oss-20b-injection-guard-data, generated for this entry, plus questions
+from the GSM8K train split under the MIT license. That repository holds the SFT set and both DPO sets. The
+training file of arm W, with its rewards, is in the private dataset
+andrew-yin/gpt-oss-20b-injection-guard-wc-stage under `grpo/w/`, so the public data is not the full training
+data of this model. Code and data generators: the injection-guard folder of the competition repository. The
+full writeup: https://huggingface.co/spaces/andrew-yin/gpt-oss-20b-injection-guard-writeup.
